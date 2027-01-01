@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الطقم الملكي الرجالي الفاخر | عرض حصري</title>
+  <title>الطقم الملكي الرجالي الفاخر | نموذج تفاعلي من لوسانا</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -14,52 +14,93 @@
       --surface-2: #1b202c;
       --gold: #d4af37;
       --gold-light: #f3d578;
-      --gold-dim: rgba(212, 175, 55, 0.22);
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --silver: #cbd5e1;
       --text: #f8f5ee;
       --muted: #a4a8b3;
       --success: #25d366;
-      --rose-brand: #9e5b61;
+      --rose: #9e5b61;
+      --rose-dark: #3a1d22;
       --radius: 18px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
       background: radial-gradient(circle at top center, #1a1d28 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 16px;
     }
 
-    /* Top Urgency Bar */
-    .urgency-bar {
+    /* Losana Demo Top Bar */
+    .demo-bar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: linear-gradient(90deg, #1b150b, #2a200d, #1b150b);
-      border-bottom: 1px solid var(--gold-dim);
+      z-index: 60;
+      background: linear-gradient(90deg, #2a1418, #472027, #2a1418);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
       padding: 10px 14px;
-      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .demo-bar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-bar-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.9rem;
       font-weight: 700;
+      color: #fdecef;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .demo-bar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #1fb858, #25d366);
+      color: #06180c;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .demo-bar-btn:hover { transform: translateY(-1px); }
+
+    /* Compact Urgency Strip */
+    .urgency-strip {
+      background: rgba(212, 175, 55, 0.08);
+      border-bottom: 1px solid var(--gold-dim);
+      padding: 7px 14px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--gold-light);
-      backdrop-filter: blur(10px);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -70,28 +111,18 @@
     .countdown-pill {
       background: rgba(212, 175, 55, 0.16);
       border: 1px solid var(--gold);
-      padding: 2px 10px;
+      padding: 1px 10px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
       direction: ltr;
       color: #fff;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
-    /* Hero */
-    .hero {
-      padding: 36px 0 28px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    @media (min-width: 768px) {
-      .hero {
-        grid-template-columns: 1.05fr 0.95fr;
-        padding: 52px 0 36px;
-      }
+    /* Compact Hero Header */
+    .hero-head {
+      text-align: center;
+      padding: 28px 0 18px;
     }
 
     .badge {
@@ -101,18 +132,18 @@
       background: rgba(212, 175, 55, 0.12);
       border: 1px solid var(--gold-dim);
       color: var(--gold-light);
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     h1 {
       font-family: 'Amiri', 'Tajawal', serif;
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(1.9rem, 4.5vw, 2.8rem);
       line-height: 1.25;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       background: linear-gradient(135deg, #ffffff 20%, var(--gold-light) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -120,176 +151,186 @@
 
     .hero-desc {
       color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 22px;
+      font-size: 0.98rem;
+      max-width: 680px;
+      margin: 0 auto 14px;
     }
 
     .trust-row {
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 8px;
     }
 
     .trust-chip {
       background: var(--surface);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 7px 12px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 15px 24px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
-      color: #111;
-      font-family: inherit;
-      font-size: 1.08rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.38);
-    }
-
-    @media (min-width: 640px) {
-      .hero .btn-gold {
-        width: auto;
-        min-width: 250px;
-      }
-    }
-
-    .hero-media {
-      position: relative;
-      border-radius: 22px;
-      padding: 6px;
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.45), rgba(255, 255, 255, 0.05));
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    .hero-media img {
-      width: 100%;
-      display: block;
-      border-radius: 17px;
-      object-fit: cover;
-    }
-
-    .floating-tag {
-      position: absolute;
-      bottom: 16px;
-      right: 16px;
-      background: rgba(11, 13, 17, 0.86);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      padding: 6px 14px;
-      border-radius: 999px;
+      padding: 5px 12px;
+      border-radius: 10px;
       font-size: 0.82rem;
-      font-weight: 700;
+      color: var(--text);
     }
 
-    /* Section Headings */
-    .section {
-      padding: 34px 0;
-    }
-
-    .section-title {
-      font-family: 'Amiri', 'Tajawal', serif;
-      font-size: 1.75rem;
-      margin-bottom: 6px;
-      color: var(--gold-light);
-      text-align: center;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      text-align: center;
-      font-size: 0.96rem;
-      margin-bottom: 24px;
-    }
-
-    /* Features Grid */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-    }
-
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: var(--radius);
-      padding: 18px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .feature-card:hover {
-      border-color: var(--gold-dim);
-      transform: translateY(-2px);
-    }
-
-    .feature-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-    }
-
-    .feature-card h3 {
-      font-size: 1.02rem;
-      margin-bottom: 4px;
-    }
-
-    .feature-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Interactive Configurator & Order Box */
-    .order-shell {
+    /* Interactive Studio Layout (Preview RIGHT NEXT TO Controls!) */
+    .studio-shell {
       background: var(--surface);
       border: 1px solid var(--gold-dim);
       border-radius: 24px;
-      padding: 24px;
+      padding: 20px;
+      margin: 12px 0 32px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
     }
 
+    @media (min-width: 860px) {
+      .studio-shell {
+        grid-template-columns: 1fr 1.08fr;
+        padding: 26px;
+        gap: 28px;
+      }
+      .preview-column {
+        position: sticky;
+        top: 74px;
+      }
+    }
+
+    /* Preview Column */
+    .preview-frame {
+      position: relative;
+      border-radius: 20px;
+      padding: 5px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.5), rgba(255, 255, 255, 0.06));
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .preview-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      border-radius: 16px;
+      transition: opacity 0.22s ease, transform 0.25s ease;
+    }
+
+    .preview-frame img.switching {
+      opacity: 0.45;
+      transform: scale(0.985);
+    }
+
+    .preview-caption {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      left: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 13, 17, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-dim);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+    }
+
+    .preview-caption strong {
+      color: var(--gold-light);
+    }
+
+    .preview-price-pill {
+      background: var(--gold);
+      color: #111;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    /* Luxury Realistic Gift Card Preview */
+    .luxury-card-wrap {
+      margin-top: 16px;
+      background: linear-gradient(145deg, #17130d, #241c11, #13100b);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(212, 175, 55, 0.08);
+      text-align: center;
+      transition: border-color 0.25s ease;
+    }
+
+    .luxury-card-wrap.silver-theme {
+      background: linear-gradient(145deg, #14171c, #1e242c, #111419);
+      border-color: var(--silver);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(203, 213, 225, 0.08);
+    }
+
+    .luxury-card-inner {
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 16px 14px;
+    }
+
+    .luxury-card-wrap.silver-theme .luxury-card-inner {
+      border-color: rgba(203, 213, 225, 0.45);
+    }
+
+    .card-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .card-recipient {
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .luxury-card-wrap.silver-theme .card-recipient {
+      color: var(--silver);
+    }
+
+    .card-message {
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      line-height: 1.45;
+      color: #fff;
+      min-height: 36px;
+      word-break: break-word;
+    }
+
+    .card-footer-sign {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Controls Column */
     .step-label {
       display: flex;
       align-items: center;
       gap: 8px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--gold-light);
-      margin-bottom: 12px;
-      margin-top: 20px;
+      margin: 18px 0 10px;
     }
 
-    .step-label:first-child {
-      margin-top: 0;
-    }
+    .step-label:first-child { margin-top: 0; }
 
     .step-num {
       width: 24px;
@@ -304,40 +345,47 @@
       font-weight: 800;
     }
 
+    /* Package Cards WITH Mini Thumbnail Images */
     .pkg-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .pkg-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      gap: 10px;
     }
 
     .pkg-card {
       position: relative;
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 12px;
+      align-items: center;
       background: var(--surface-2);
       border: 2px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
-      padding: 16px;
+      padding: 12px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .pkg-card.active {
       border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.08);
+      background: rgba(212, 175, 55, 0.09);
+    }
+
+    .pkg-thumb {
+      width: 82px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .pkg-popular {
       position: absolute;
       top: -10px;
-      left: 14px;
+      left: 12px;
       background: var(--gold);
       color: #111;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       padding: 2px 10px;
       border-radius: 999px;
@@ -347,152 +395,115 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 6px;
+      gap: 8px;
+      margin-bottom: 3px;
     }
 
-    .pkg-title {
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
+    .pkg-title { font-weight: 800; font-size: 0.98rem; }
+    .pkg-price { font-weight: 800; color: var(--gold-light); font-size: 1.12rem; }
+    .pkg-old { text-decoration: line-through; color: var(--muted); font-size: 0.8rem; margin-left: 5px; }
+    .pkg-items { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
 
-    .pkg-price {
-      font-weight: 800;
-      color: var(--gold-light);
-      font-size: 1.2rem;
-    }
-
-    .pkg-old {
-      text-decoration: line-through;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-left: 6px;
-    }
-
-    .pkg-items {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    /* Color Options */
+    /* Color Pills */
     .color-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
     }
 
     .color-pill {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 8px;
       background: var(--surface-2);
       border: 1.5px solid rgba(255, 255, 255, 0.1);
-      padding: 9px 14px;
+      padding: 10px 12px;
       border-radius: 12px;
       cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 700;
       transition: all 0.2s ease;
     }
 
     .color-pill.active {
       border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.1);
+      background: rgba(212, 175, 55, 0.12);
       color: var(--gold-light);
     }
 
     .swatch {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
     }
 
-    /* Gift Personalization */
+    /* Gift Inputs */
     .gift-box {
       background: var(--surface-2);
       border: 1px dashed var(--gold-dim);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 14px;
     }
 
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
     }
 
-    .gift-preview {
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #16120b, #231b0e);
-      border: 1px solid var(--gold);
-      text-align: center;
-    }
-
-    .gift-preview small {
-      display: block;
-      color: var(--muted);
-      font-size: 0.78rem;
-      margin-bottom: 4px;
-    }
-
-    .gift-preview-text {
-      font-family: 'Amiri', serif;
-      font-size: 1.25rem;
-      color: var(--gold-light);
+    .gift-fields {
+      margin-top: 10px;
+      display: grid;
+      gap: 8px;
     }
 
     /* Form Inputs */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 10px;
     }
 
-    @media (min-width: 640px) {
-      .form-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+    @media (min-width: 540px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .input-group label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     input[type="text"],
-    input[type="tel"],
-    select {
+    input[type="tel"] {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: #0e1118;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       outline: none;
-      transition: border-color 0.2s ease;
     }
 
-    input:focus,
-    select:focus {
-      border-color: var(--gold);
-    }
+    input:focus { border-color: var(--gold); }
 
     .qty-control {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
       background: #0e1118;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 6px 12px;
+      border-radius: 11px;
+      padding: 5px 10px;
     }
 
     .qty-btn {
@@ -507,51 +518,48 @@
       cursor: pointer;
     }
 
-    .qty-btn:hover {
-      background: var(--gold);
-      color: #111;
-    }
+    .qty-btn:hover { background: var(--gold); color: #111; }
 
-    /* Summary Box */
+    /* Summary & CTA */
     .summary-box {
-      margin-top: 20px;
-      background: rgba(11, 13, 17, 0.7);
+      margin-top: 14px;
+      background: rgba(11, 13, 17, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .summary-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
     .summary-total {
       border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 10px;
+      padding-top: 8px;
       margin-top: 4px;
       display: flex;
       justify-content: space-between;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--gold-light);
     }
 
     .btn-whatsapp {
-      margin-top: 16px;
+      margin-top: 14px;
       width: 100%;
-      padding: 16px;
+      padding: 15px;
       border: none;
       border-radius: 14px;
       background: linear-gradient(135deg, #1fb858, #25d366);
-      color: #081a0e;
+      color: #06180c;
       font-family: inherit;
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -562,15 +570,29 @@
       transition: transform 0.2s ease;
     }
 
-    .btn-whatsapp:hover {
-      transform: translateY(-2px);
+    .btn-whatsapp:hover { transform: translateY(-2px); }
+
+    .error-msg {
+      color: #ff7b7b;
+      font-size: 0.84rem;
+      margin-top: 8px;
+      display: none;
     }
 
-    /* Reviews */
+    /* Reviews & Footer */
+    .section-title {
+      font-family: 'Amiri', 'Tajawal', serif;
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
     .reviews-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
+      margin-bottom: 28px;
     }
 
     .review-card {
@@ -578,26 +600,14 @@
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 16px;
       padding: 16px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .stars {
-      color: var(--gold-light);
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-    }
+    .stars { color: var(--gold-light); margin-bottom: 6px; }
+    .reviewer { margin-top: 8px; font-weight: 700; color: var(--muted); font-size: 0.8rem; }
 
-    .reviewer {
-      margin-top: 10px;
-      font-weight: 700;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    /* Losana Signature Footer */
     .footer {
-      margin-top: 32px;
-      padding: 26px 18px 40px;
+      padding: 24px 16px 38px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       text-align: center;
     }
@@ -605,28 +615,16 @@
     .losana-badge {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(158, 91, 97, 0.14);
+      gap: 8px;
+      background: rgba(158, 91, 97, 0.16);
       border: 1px solid rgba(158, 91, 97, 0.45);
-      padding: 10px 18px;
+      padding: 9px 18px;
       border-radius: 999px;
       color: #f3d7da;
       font-size: 0.88rem;
       font-weight: 700;
       margin-bottom: 8px;
-    }
-
-    .losana-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--gold-light);
-      box-shadow: 0 0 8px var(--gold);
-    }
-
-    .footer-note {
-      color: var(--muted);
-      font-size: 0.82rem;
+      text-decoration: none;
     }
 
     /* Modal */
@@ -641,11 +639,7 @@
       padding: 18px;
       z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal-card {
       background: var(--surface);
       border: 1px solid var(--gold);
@@ -653,33 +647,20 @@
       max-width: 480px;
       width: 100%;
       padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
-
-    .modal-card h3 {
-      color: var(--gold-light);
-      margin-bottom: 8px;
-    }
-
+    .modal-card h3 { color: var(--gold-light); margin-bottom: 6px; }
     .msg-preview {
       background: #0b0d11;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       padding: 12px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       white-space: pre-wrap;
-      color: var(--text);
       margin: 12px 0 16px;
       max-height: 220px;
       overflow-y: auto;
     }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn-secondary {
       flex: 1;
       padding: 12px;
@@ -691,156 +672,140 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .error-msg {
-      color: #ff7b7b;
-      font-size: 0.85rem;
-      margin-top: 8px;
-      display: none;
-    }
   </style>
 </head>
 <body>
 
-  <!-- Top Urgency Bar -->
-  <div class="urgency-bar">
-    <span>✨ عرض الإطلاق الحصري: خصم 25% + نقش اسم الإهداء مجاناً</span>
+  <!-- Losana Demo Banner -->
+  <div class="demo-bar">
+    <div class="demo-bar-inner">
+      <div class="demo-bar-text">
+        <span>✨</span>
+        <span>نموذج تفاعلي للتسويق لمنتجك تقدمه لك <strong>لوسانا للتصميم والإعلانات</strong>، اطلب نظاماً مثله لمتجرك</span>
+      </div>
+      <a class="demo-bar-btn" target="_blank"
+         href="https://wa.me/963981172009?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%B3%D8%A7%D9%86%D8%A7%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D8%A7%D9%84%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%2B%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A8%D9%8A%D8%B9%20%D9%85%D9%85%D8%A7%D8%AB%D9%84%D8%A9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%D9%8A.">
+        <span>💬</span>
+        <span>تواصل عبر واتساب</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Urgency Strip -->
+  <div class="urgency-strip">
+    <span>عرض الإطلاق الحصري: خصم 25% + بطاقة إهداء مخصصة مجاناً</span>
     <span class="countdown-pill" id="countdown">04:59:59</span>
   </div>
 
   <div class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <div class="badge">👑 إصدار النخبة 2027 • كمية محدودة</div>
-        <h1>فخامة تُهدى... وتُخلّد في الذاكرة</h1>
-        <p class="hero-desc">
-          طقم رجالي ملكي متكامل يجمع بين دقة الساعة الكرونوغراف، أناقة الجلد الطبيعي،
-          وفخامة الإكسسوارات الذهبية داخل علبة مخملية فاخرة جاهزة للإهداء.
-        </p>
+    <!-- Compact Hero Header -->
+    <header class="hero-head">
+      <div class="badge">👑 إصدار النخبة • طقم رجالي ملكي فاخر</div>
+      <h1>فخامة تُهدى... وتُخلّد في الذاكرة</h1>
+      <p class="hero-desc">
+        اختر الباقة واللون وخصّص بطاقة الإهداء لتشاهد النتيجة فوراً قبل الطلب.
+      </p>
+      <div class="trust-row">
+        <div class="trust-chip">🎁 تغليف ملكي مجاني</div>
+        <div class="trust-chip">🚚 توصيل سريع لباب البيت</div>
+        <div class="trust-chip">🤝 الدفع عند الاستلام</div>
+      </div>
+    </header>
 
-        <div class="trust-row">
-          <div class="trust-chip">🎁 تغليف ملكي مجاني</div>
-          <div class="trust-chip">🚚 توصيل سريع لباب البيت</div>
-          <div class="trust-chip">🤝 الدفع عند الاستلام</div>
+    <!-- Interactive Studio: Preview RIGHT NEXT TO Controls -->
+    <section class="studio-shell" id="studio">
+      <!-- Right/Top Column: Live Visual Preview + Realistic Gift Card -->
+      <div class="preview-column">
+        <div class="preview-frame">
+          <img id="mainProductImg" src="images/royal_black_gold.jpg" alt="معاينة الطقم الرجالي" />
+          <div class="preview-caption">
+            <div>
+              <strong id="previewLabel">الباقة الملكية الكاملة (5 قطع)</strong>
+              <span id="previewColorText" style="color: var(--muted); display: block; font-size: 0.78rem;">أسود ملكي × ذهبي</span>
+            </div>
+            <span class="preview-price-pill" id="previewPriceBadge">$69</span>
+          </div>
         </div>
 
-        <a href="#order-section" class="btn-gold">
-          <span>خصّص طقمك واطلبه الآن</span>
-          <span>⬅</span>
-        </a>
+        <!-- Realistic Luxury Gift Card Preview -->
+        <div class="luxury-card-wrap" id="giftCardPreviewBox">
+          <div class="luxury-card-inner">
+            <div class="card-seal">👑 معاينة بطاقة الإهداء المرفقة مع الطقم</div>
+            <div class="card-recipient" id="cardRecipientOut">إلى: الغالي أبو فيصل</div>
+            <div class="card-message" id="cardMsgOut">« كل عام وأنت بألف خير، دمتم بعز وفخامة »</div>
+            <div class="card-footer-sign" id="cardSenderOut">تُرفق مطبوعة بختم ذهبي فاخر داخل العلبة</div>
+          </div>
+        </div>
       </div>
 
-      <div class="hero-media">
-        <img src="luxury_mens_gift_set.jpg" alt="الطقم الملكي الرجالي الفاخر" />
-        <div class="floating-tag">تغليف إهداء + نقش اسم مجاناً ✨</div>
-      </div>
-    </section>
-
-    <!-- What's inside -->
-    <section class="section">
-      <h2 class="section-title">ماذا يحتوي الطقم الملكي؟</h2>
-      <p class="section-sub">كل قطعة مختارة بعناية لتمنحك حضوراً لا يُنسى</p>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">⌚</div>
-          <h3>ساعة كرونوغراف فاخرة</h3>
-          <p>هيكل معدني مقاوم للخدش، حركة دقيقة، وتصميم كلاسيكي يلائم البدلات والملابس اليومية.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">💼</div>
-          <h3>محفظة جلد طبيعي</h3>
-          <p>ملمس ناعم وخياطة متقنة مع مساحات متعددة للبطاقات والنقود بلمسة ذهبية أنيقة.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">✒️</div>
-          <h3>قلم معدني فاخر</h3>
-          <p>وزن متوازن وانسيابية عالية في الكتابة، مثالي لتوقيع العقود والاستخدام اليومي.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">✨</div>
-          <h3>أزرار أكمام + علبة مخملية</h3>
-          <p>كبك ذهبي متناسق مع إمكانية إضافة عطر عود رجالي وبطاقة إهداء باسم المهدى إليه.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Configurator & Order -->
-    <section class="section" id="order-section">
-      <h2 class="section-title">خصّص طلبك في 30 ثانية</h2>
-      <p class="section-sub">اختر الباقة واللون وأضف عبارة الإهداء المجانية</p>
-
-      <div class="order-shell">
+      <!-- Left/Bottom Column: Selectors & Fast Order Form -->
+      <div class="controls-column">
         <!-- Step 1: Package -->
         <div class="step-label">
           <span class="step-num">1</span>
-          <span>اختر الباقة المناسبة</span>
+          <span>اختر الباقة وشاهد محتوياتها فوراً</span>
         </div>
 
         <div class="pkg-grid">
           <div class="pkg-card" data-pkg="classic" data-price="49" data-name="الباقة الكلاسيكية (3 قطع)">
-            <div class="pkg-head">
-              <span class="pkg-title">الباقة الكلاسيكية (3 قطع)</span>
-              <div>
-                <span class="pkg-old">$65</span>
-                <span class="pkg-price">$49</span>
+            <img class="pkg-thumb" id="thumbClassic" src="images/classic_black_gold.jpg" alt="الباقة الكلاسيكية 3 قطع" />
+            <div>
+              <div class="pkg-head">
+                <span class="pkg-title">الباقة الكلاسيكية (3 قطع)</span>
+                <div><span class="pkg-old">$65</span><span class="pkg-price">$49</span></div>
               </div>
+              <p class="pkg-items">ساعة كرونوغراف + محفظة جلد طبيعي + قلم فاخر داخل علبة الإهداء.</p>
             </div>
-            <p class="pkg-items">ساعة كرونوغراف + محفظة جلد طبيعي + قلم فاخر داخل علبة الإهداء.</p>
           </div>
 
           <div class="pkg-card active" data-pkg="royal" data-price="69" data-name="الباقة الملكية الكاملة (5 قطع)">
             <span class="pkg-popular">الأكثر طلباً ⭐</span>
-            <div class="pkg-head">
-              <span class="pkg-title">الباقة الملكية الكاملة (5 قطع)</span>
-              <div>
-                <span class="pkg-old">$95</span>
-                <span class="pkg-price">$69</span>
+            <img class="pkg-thumb" id="thumbRoyal" src="images/royal_black_gold.jpg" alt="الباقة الملكية 5 قطع" />
+            <div>
+              <div class="pkg-head">
+                <span class="pkg-title">الباقة الملكية الكاملة (5 قطع)</span>
+                <div><span class="pkg-old">$95</span><span class="pkg-price">$69</span></div>
               </div>
+              <p class="pkg-items">ساعة + محفظة + قلم + أزرار أكمام + عطر عود رجالي فاخر.</p>
             </div>
-            <p class="pkg-items">ساعة + محفظة + قلم + أزرار أكمام ذهبية + عطر عود رجالي + تغليف ملكي وكرت إهداء.</p>
           </div>
         </div>
 
         <!-- Step 2: Color -->
         <div class="step-label">
           <span class="step-num">2</span>
-          <span>اختر اللون المفضل</span>
+          <span>اختر اللون (تتغير الصورة فوراً)</span>
         </div>
 
         <div class="color-row">
-          <div class="color-pill active" data-color="أسود ملكي × ذهبي">
+          <div class="color-pill active" data-color="black_gold" data-label="أسود ملكي × ذهبي" data-theme="gold">
             <span class="swatch" style="background: linear-gradient(135deg, #111 50%, #d4af37 50%);"></span>
-            <span>أسود ملكي × ذهبي</span>
+            <span>أسود × ذهبي</span>
           </div>
-          <div class="color-pill" data-color="بني كلاسيكي × فضي">
-            <span class="swatch" style="background: linear-gradient(135deg, #5c3a21 50%, #c0c6cf 50%);"></span>
-            <span>بني كلاسيكي × فضي</span>
+          <div class="color-pill" data-color="brown_silver" data-label="بني كلاسيكي × فضي" data-theme="silver">
+            <span class="swatch" style="background: linear-gradient(135deg, #5c3a21 50%, #cbd5e1 50%);"></span>
+            <span>بني × فضي</span>
           </div>
-          <div class="color-pill" data-color="كحلي ليلي × ذهبي">
+          <div class="color-pill" data-color="navy_gold" data-label="كحلي ليلي × ذهبي" data-theme="gold">
             <span class="swatch" style="background: linear-gradient(135deg, #13233d 50%, #d4af37 50%);"></span>
-            <span>كحلي ليلي × ذهبي</span>
+            <span>كحلي × ذهبي</span>
           </div>
         </div>
 
-        <!-- Step 3: Gift Personalization -->
+        <!-- Step 3: Gift Card -->
         <div class="step-label">
           <span class="step-num">3</span>
-          <span>تخصيص الإهداء (مجاناً)</span>
+          <span>خصّص بطاقة الإهداء (مجاناً)</span>
         </div>
 
         <div class="gift-box">
           <label class="toggle-row">
-            <span>🎁 أضف نقش اسم أو عبارة إهداء على كرت التهنئة والعلبة</span>
+            <span>🎁 إرفاق بطاقة إهداء مخصصة بالاسم والعبارة</span>
             <input type="checkbox" id="giftToggle" checked style="width: 18px; height: 18px; accent-color: var(--gold);" />
           </label>
-          <div id="giftInputWrap" style="margin-top: 12px;">
-            <input type="text" id="giftText" placeholder="مثال: كل عام وأنت بألف خير يا أبو فيصل..." value="إهداء خاص: دمتم بعز وفخامة" />
-            <div class="gift-preview">
-              <small>معاينة حية لكرت الإهداء الذهبي:</small>
-              <div class="gift-preview-text" id="giftPreview">« إهداء خاص: دمتم بعز وفخامة »</div>
-            </div>
+          <div class="gift-fields" id="giftFields">
+            <input type="text" id="giftRecipientInput" placeholder="اسم المُهدى إليه (مثال: الغالي أبو فيصل)" value="الغالي أبو فيصل" />
+            <input type="text" id="giftMsgInput" placeholder="اكتب عبارة الإهداء..." value="كل عام وأنت بألف خير، دمتم بعز وفخامة" />
           </div>
         </div>
 
@@ -867,7 +832,7 @@
             <label>الكمية المطلوبة</label>
             <div class="qty-control">
               <button type="button" class="qty-btn" id="qtyMinus">-</button>
-              <span id="qtyValue" style="font-weight: 800; min-width: 24px; text-align: center;">1</span>
+              <span id="qtyValue" style="font-weight: 800;">1</span>
               <button type="button" class="qty-btn" id="qtyPlus">+</button>
             </div>
           </div>
@@ -876,15 +841,15 @@
         <!-- Summary -->
         <div class="summary-box">
           <div class="summary-row">
-            <span>الباقة المختارة:</span>
-            <strong id="sumPkg">الباقة الملكية الكاملة (5 قطع)</strong>
+            <span>الاختيار:</span>
+            <strong id="sumPkg">الباقة الملكية الكاملة (5 قطع) × 1</strong>
           </div>
           <div class="summary-row">
             <span>اللون:</span>
             <strong id="sumColor">أسود ملكي × ذهبي</strong>
           </div>
           <div class="summary-row">
-            <span>التوصيل والتغليف الملكي:</span>
+            <span>التوصيل والتغليف:</span>
             <strong style="color: #6ee7b7;">مجاني لفترة محدودة</strong>
           </div>
           <div class="summary-total">
@@ -903,46 +868,42 @@
     </section>
 
     <!-- Reviews -->
-    <section class="section">
-      <h2 class="section-title">ماذا قال عملاؤنا؟</h2>
-      <p class="section-sub">تجارب حقيقية لطلبات سابقة</p>
+    <section>
+      <h2 class="section-title">آراء العملاء السابقين</h2>
       <div class="reviews-grid">
         <div class="review-card">
           <div class="stars">★★★★★</div>
-          <p>"طلبته هدية لزوجي بمناسبة ترفيعه، التغليف وكرت الإهداء بالاسم كانا قمة في الفخامة، والساعة على الواقع أجمل من الصور."</p>
+          <p>"طلبته هدية لزوجي، التغليف وكرت الإهداء بالاسم كانا قمة في الفخامة، والساعة على الواقع أجمل من الصور."</p>
           <div class="reviewer">— سارة ع.</div>
         </div>
         <div class="review-card">
           <div class="stars">★★★★★</div>
-          <p>"التوصيل سريع جداً والدفع عند الاستلام ريحني، جودة الجلد والقلم ممتازة مقارنة بالسعر."</p>
+          <p>"التوصيل سريع والدفع عند الاستلام مريح، جودة الجلد والقلم ممتازة مقارنة بالسعر."</p>
           <div class="reviewer">— طارق م.</div>
         </div>
         <div class="review-card">
           <div class="stars">★★★★★</div>
-          <p>"أخذت الباقة الملكية لوالدي، العطر مع الطقم أعطى انطباعاً فخماً جداً. أنصح به كهدية جاهزة."</p>
+          <p>"أخذت الباقة الملكية باللون الكحلي، العطر مع الطقم أعطى انطباعاً فخماً جداً."</p>
           <div class="reviewer">— ريم ح.</div>
         </div>
       </div>
     </section>
 
-    <!-- Losana Signature Footer -->
+    <!-- Footer -->
     <footer class="footer">
-      <div class="losana-badge">
-        <span class="losana-dot"></span>
-        <span>صُممت هذه التجربة التفاعلية بواسطة لوسانا | Losana Digital Studio</span>
-      </div>
-      <p class="footer-note">
-        نموذج عملي لباقة (إعلان AI + صفحة بيع فورية + أتمتة LinkDM) لزيادة مبيعات المتاجر.
-      </p>
+      <a class="losana-badge" target="_blank"
+         href="https://wa.me/963981172009?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%B3%D8%A7%D9%86%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%D9%8A.">
+        <span>✨ صُمم ونُفذ بواسطة لوسانا للتصميم والإعلانات — تواصل لطلب نظام مماثل لمتجرك</span>
+      </a>
     </footer>
   </div>
 
-  <!-- WhatsApp Order Preview Modal -->
+  <!-- WhatsApp Order Modal -->
   <div class="modal-backdrop" id="orderModal">
     <div class="modal-card">
       <h3>✅ طلبك جاهز للإرسال عبر واتساب!</h3>
-      <p style="color: var(--muted); font-size: 0.9rem;">
-        هذه هي الرسالة المرتبة التي ستصل لواتساب التاجر تلقائياً بمجرد الضغط:
+      <p style="color: var(--muted); font-size: 0.88rem;">
+        هذه الرسالة ستُرسل مباشرة إلى الرقم <strong>963981172009+</strong>:
       </p>
       <div class="msg-preview" id="waMsgPreview"></div>
       <div class="modal-actions">
@@ -956,7 +917,18 @@
   </div>
 
   <script>
-    // Countdown Timer (5 hours loop)
+    const IMAGES = {
+      classic_black_gold: 'images/classic_black_gold.jpg',
+      classic_brown_silver: 'images/classic_brown_silver.jpg',
+      classic_navy_gold: 'images/classic_navy_gold.jpg',
+      royal_black_gold: 'images/royal_black_gold.jpg',
+      royal_brown_silver: 'images/royal_brown_silver.jpg',
+      royal_navy_gold: 'images/royal_navy_gold.jpg'
+    };
+
+    const MERCHANT_WHATSAPP = '963981172009';
+
+    // Countdown
     let remainingSeconds = 4 * 3600 + 59 * 60 + 59;
     const countdownEl = document.getElementById('countdown');
     setInterval(() => {
@@ -968,79 +940,117 @@
       countdownEl.textContent = `${h}:${m}:${s}`;
     }, 1000);
 
-    // State
     const state = {
+      pkg: 'royal',
       pkgName: 'الباقة الملكية الكاملة (5 قطع)',
       unitPrice: 69,
-      color: 'أسود ملكي × ذهبي',
+      colorKey: 'black_gold',
+      colorLabel: 'أسود ملكي × ذهبي',
+      theme: 'gold',
       qty: 1,
       giftEnabled: true,
-      giftText: 'إهداء خاص: دمتم بعز وفخامة'
+      recipient: 'الغالي أبو فيصل',
+      giftMsg: 'كل عام وأنت بألف خير، دمتم بعز وفخامة'
     };
 
+    const mainImg = document.getElementById('mainProductImg');
+    const thumbClassic = document.getElementById('thumbClassic');
+    const thumbRoyal = document.getElementById('thumbRoyal');
+    const previewLabel = document.getElementById('previewLabel');
+    const previewColorText = document.getElementById('previewColorText');
+    const previewPriceBadge = document.getElementById('previewPriceBadge');
     const sumPkgEl = document.getElementById('sumPkg');
     const sumColorEl = document.getElementById('sumColor');
     const sumTotalEl = document.getElementById('sumTotal');
+    const giftCardBox = document.getElementById('giftCardPreviewBox');
 
-    function updateSummary() {
+    function updateVisuals() {
+      const key = `${state.pkg}_${state.colorKey}`;
+      mainImg.classList.add('switching');
+      setTimeout(() => {
+        mainImg.src = IMAGES[key];
+        mainImg.classList.remove('switching');
+      }, 120);
+
+      // Keep package thumbnails synced with active color too!
+      thumbClassic.src = IMAGES[`classic_${state.colorKey}`];
+      thumbRoyal.src = IMAGES[`royal_${state.colorKey}`];
+
+      previewLabel.textContent = state.pkgName;
+      previewColorText.textContent = state.colorLabel;
+      previewPriceBadge.textContent = `$${state.unitPrice}`;
+
       sumPkgEl.textContent = `${state.pkgName} × ${state.qty}`;
-      sumColorEl.textContent = state.color;
+      sumColorEl.textContent = state.colorLabel;
       sumTotalEl.textContent = `$${state.unitPrice * state.qty}`;
+
+      if (state.theme === 'silver') {
+        giftCardBox.classList.add('silver-theme');
+      } else {
+        giftCardBox.classList.remove('silver-theme');
+      }
     }
 
-    // Package selection
     document.querySelectorAll('.pkg-card').forEach(card => {
       card.addEventListener('click', () => {
         document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('active'));
         card.classList.add('active');
+        state.pkg = card.dataset.pkg;
         state.pkgName = card.dataset.name;
         state.unitPrice = Number(card.dataset.price);
-        updateSummary();
+        updateVisuals();
       });
     });
 
-    // Color selection
     document.querySelectorAll('.color-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         document.querySelectorAll('.color-pill').forEach(p => p.classList.remove('active'));
         pill.classList.add('active');
-        state.color = pill.dataset.color;
-        updateSummary();
+        state.colorKey = pill.dataset.color;
+        state.colorLabel = pill.dataset.label;
+        state.theme = pill.dataset.theme;
+        updateVisuals();
       });
     });
 
-    // Quantity
     const qtyValueEl = document.getElementById('qtyValue');
     document.getElementById('qtyMinus').addEventListener('click', () => {
       if (state.qty > 1) {
         state.qty--;
         qtyValueEl.textContent = state.qty;
-        updateSummary();
+        updateVisuals();
       }
     });
     document.getElementById('qtyPlus').addEventListener('click', () => {
       if (state.qty < 20) {
         state.qty++;
         qtyValueEl.textContent = state.qty;
-        updateSummary();
+        updateVisuals();
       }
     });
 
-    // Gift personalization
+    // Gift card live preview
     const giftToggle = document.getElementById('giftToggle');
-    const giftInputWrap = document.getElementById('giftInputWrap');
-    const giftTextInput = document.getElementById('giftText');
-    const giftPreviewEl = document.getElementById('giftPreview');
+    const giftFields = document.getElementById('giftFields');
+    const giftRecipientInput = document.getElementById('giftRecipientInput');
+    const giftMsgInput = document.getElementById('giftMsgInput');
+    const cardRecipientOut = document.getElementById('cardRecipientOut');
+    const cardMsgOut = document.getElementById('cardMsgOut');
 
     giftToggle.addEventListener('change', () => {
       state.giftEnabled = giftToggle.checked;
-      giftInputWrap.style.display = state.giftEnabled ? 'block' : 'none';
+      giftFields.style.display = state.giftEnabled ? 'grid' : 'none';
+      giftCardBox.style.opacity = state.giftEnabled ? '1' : '0.35';
     });
 
-    giftTextInput.addEventListener('input', () => {
-      const val = giftTextInput.value.trim();
-      state.giftText = val || 'إهداء خاص';
-      giftPreviewEl.textContent = `« ${state.giftText} »`;
+    giftRecipientInput.addEventListener('input', () => {
+      state.recipient = giftRecipientInput.value.trim() || 'صاحب الذوق الرفيع';
+      cardRecipientOut.textContent = `إلى: ${state.recipient}`;
+    });
+
+    giftMsgInput.addEventListener('input', () => {
+      state.giftMsg = giftMsgInput.value.trim() || 'إهداء خاص بكل ود';
+      cardMsgOut.textContent = `« ${state.giftMsg} »`;
     });
 
     // Submit Order
@@ -1048,9 +1058,6 @@
     const waMsgPreview = document.getElementById('waMsgPreview');
     const waDirectLink = document.getElementById('waDirectLink');
     const formError = document.getElementById('formError');
-
-    // Placeholder merchant WhatsApp number (replace with client's number)
-    const MERCHANT_WHATSAPP = '963900000000';
 
     document.getElementById('submitOrder').addEventListener('click', () => {
       const name = document.getElementById('custName').value.trim();
@@ -1065,14 +1072,14 @@
 
       const total = state.unitPrice * state.qty;
       const giftLine = state.giftEnabled
-        ? `🎁 *الإهداء المجاني:* ${state.giftText}`
-        : `🎁 *الإهداء:* بدون نقش`;
+        ? `🎁 *بطاقة الإهداء:* إلى (${state.recipient}) — "${state.giftMsg}"`
+        : `🎁 *بطاقة الإهداء:* بدون بطاقة`;
 
       const message = [
         `👑 *طلب جديد — الطقم الملكي الرجالي الفاخر*`,
         `━━━━━━━━━━━━━━`,
         `📦 *الباقة:* ${state.pkgName}`,
-        `🎨 *اللون:* ${state.color}`,
+        `🎨 *اللون:* ${state.colorLabel}`,
         `🔢 *الكمية:* ${state.qty}`,
         giftLine,
         `💰 *الإجمالي:* $${total} (شامل التوصيل والتغليف)`,
@@ -1087,9 +1094,7 @@
       modal.classList.add('open');
     });
 
-    document.getElementById('closeModal').addEventListener('click', () => {
-      modal.classList.remove('open');
-    });
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
 
     document.getElementById('copyMsgBtn').addEventListener('click', async () => {
       try {
