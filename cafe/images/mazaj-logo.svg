@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a1810"/>
+      <stop offset="100%" stop-color="#120a07"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d578"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#c87d3b"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="3"/>
+  <!-- Steam / Aroma Swirls -->
+  <path d="M44 38 C40 30, 50 24, 46 16" fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M60 36 C56 26, 66 20, 62 12" fill="none" stroke="url(#goldGrad)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M76 38 C72 30, 82 24, 78 16" fill="none" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Cup Body -->
+  <path d="M32 48 H84 V68 C84 84, 72 94, 58 94 C44 94, 32 84, 32 68 Z" fill="url(#goldGrad)"/>
+  <!-- Cup Inner Espresso Line -->
+  <ellipse cx="58" cy="48" rx="26" ry="5" fill="#3a2014"/>
+  <!-- Cup Handle -->
+  <path d="M84 54 H90 C97 54, 100 60, 100 65 C100 71, 96 76, 89 76 H82" fill="none" stroke="url(#goldGrad)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Saucer -->
+  <path d="M24 98 Q58 106 92 98" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
+</svg>
