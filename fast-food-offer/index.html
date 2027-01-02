@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم عالماشي | وجبات سريعة طازجة — نموذج تفاعلي من لوسانا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #110c0a;
+      --surface: #1b1310;
+      --surface-2: #251a16;
+      --accent: #ff6b1a;
+      --accent-hot: #e63946;
+      --gold: #ffb703;
+      --gold-dim: rgba(255, 183, 3, 0.28);
+      --text: #fff9f4;
+      --muted: #c2b3ab;
+      --success: #25d366;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top center, #2a1812 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Losana Demo Top Bar */
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: linear-gradient(90deg, #2a1418, #472027, #2a1418);
+      border-bottom: 1px solid rgba(255, 183, 3, 0.45);
+      padding: 10px 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .demo-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-bar-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fdecef;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .demo-bar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #1fb858, #25d366);
+      color: #06180c;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .demo-bar-btn:hover { transform: translateY(-1px); }
+
+    /* Urgency Strip */
+    .urgency-strip {
+      background: rgba(255, 107, 26, 0.12);
+      border-bottom: 1px solid rgba(255, 107, 26, 0.3);
+      padding: 7px 14px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffd180;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-pill {
+      background: rgba(230, 57, 70, 0.25);
+      border: 1px solid var(--accent-hot);
+      padding: 1px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      color: #fff;
+      font-size: 0.82rem;
+    }
+
+    /* Compact Hero Header */
+    .hero-head {
+      text-align: center;
+      padding: 26px 0 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 107, 26, 0.15);
+      border: 1px solid rgba(255, 183, 3, 0.35);
+      color: var(--gold);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: clamp(1.85rem, 4.4vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 25%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 700px;
+      margin: 0 auto 14px;
+    }
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .trust-chip {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    /* Top Auto-Playing Hero Carousel */
+    .hero-carousel {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      margin: 14px 0 22px;
+      border: 1px solid rgba(255, 183, 3, 0.38);
+      background: var(--surface);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      height: 250px;
+    }
+
+    @media (min-width: 720px) {
+      .hero-carousel {
+        height: 360px;
+      }
+    }
+
+    .carousel-slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1);
+      transition: transform 4.5s ease-out;
+    }
+
+    .carousel-slide.active img {
+      transform: scale(1.05);
+    }
+
+    .carousel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17, 12, 10, 0.12) 0%, rgba(17, 12, 10, 0.4) 50%, rgba(17, 12, 10, 0.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 20px 38px;
+    }
+
+    @media (min-width: 720px) {
+      .carousel-overlay {
+        padding: 24px 30px 42px;
+      }
+    }
+
+    .carousel-content {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .carousel-tag {
+      display: inline-block;
+      background: rgba(255, 107, 26, 0.9);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .carousel-title {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: clamp(1.2rem, 2.8vw, 1.75rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .carousel-sub {
+      font-size: 0.85rem;
+      color: #e4d5cd;
+      max-width: 600px;
+    }
+
+    .carousel-cta-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .carousel-price {
+      background: rgba(17, 12, 10, 0.85);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .carousel-select-btn {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #140c07;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(255, 107, 26, 0.35);
+      transition: transform 0.18s ease;
+    }
+
+    .carousel-select-btn:hover { transform: translateY(-1px); }
+
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(17, 12, 10, 0.65);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .carousel-nav:hover { background: var(--accent); border-color: var(--accent); }
+    .carousel-nav.prev { right: 12px; }
+    .carousel-nav.next { left: 12px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 7px;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      width: 26px;
+      background: var(--gold);
+    }
+
+    /* Interactive Studio Layout */
+    .studio-shell {
+      background: var(--surface);
+      border: 1px solid var(--gold-dim);
+      border-radius: 24px;
+      padding: 20px;
+      margin: 12px 0 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 880px) {
+      .studio-shell {
+        grid-template-columns: 0.98fr 1.12fr;
+        padding: 26px;
+        gap: 28px;
+      }
+      .preview-column {
+        position: sticky;
+        top: 72px;
+      }
+    }
+
+    /* Preview Column */
+    .preview-frame {
+      position: relative;
+      border-radius: 20px;
+      padding: 5px;
+      background: linear-gradient(145deg, rgba(255, 107, 26, 0.65), rgba(255, 183, 3, 0.25));
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .preview-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      border-radius: 16px;
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    .preview-frame img.switching {
+      opacity: 0.45;
+      transform: scale(0.985);
+    }
+
+    .preview-addons-overlay {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      left: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .addon-badge {
+      background: rgba(17, 12, 10, 0.86);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 183, 3, 0.55);
+      color: #ffe8a3;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .preview-caption {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      left: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(17, 12, 10, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-dim);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .preview-caption strong {
+      color: var(--gold);
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .preview-ingredients {
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+      display: block;
+    }
+
+    .preview-price-pill {
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #140c07;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      direction: ltr;
+    }
+
+    /* Live Order Ticket & Cart */
+    .ticket-card {
+      margin-top: 16px;
+      background: linear-gradient(145deg, #16100d, #211712);
+      border: 1.5px solid rgba(255, 183, 3, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(255, 183, 3, 0.3);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ticket-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cart-count-pill {
+      background: rgba(255, 107, 26, 0.2);
+      border: 1px solid var(--accent);
+      color: #ffd0b0;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .live-current-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+
+    .live-current-box .row-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .live-current-meta {
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 8px 4px;
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .cart-item {
+      background: #120d0b;
+      border: 1px solid rgba(255, 183, 3, 0.22);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.83rem;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-title {
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .cart-item-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .mini-btn:hover { background: var(--accent); color: #111; border-color: var(--accent); }
+    .mini-btn.del:hover { background: var(--accent-hot); color: #fff; border-color: var(--accent-hot); }
+
+    /* Controls Column */
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--gold);
+      margin: 18px 0 10px;
+    }
+
+    .step-label:first-child { margin-top: 0; }
+
+    .step-num {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #140c07;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* 6 Meals Grid */
+    .meals-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 580px) {
+      .meals-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .meal-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface-2);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .meal-card:hover {
+      border-color: rgba(255, 183, 3, 0.4);
+    }
+
+    .meal-card.active {
+      border-color: var(--accent);
+      background: rgba(255, 107, 26, 0.12);
+      box-shadow: 0 6px 18px rgba(255, 107, 26, 0.15);
+    }
+
+    .meal-thumb {
+      width: 68px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .meal-badge {
+      position: absolute;
+      top: -9px;
+      left: 10px;
+      background: var(--gold);
+      color: #140c07;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .meal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .meal-title { font-weight: 800; font-size: 0.88rem; color: #fff; }
+    .meal-price { font-weight: 800; color: var(--gold); font-size: 0.94rem; direction: ltr; }
+    .meal-items { font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+
+    /* Add-ons Pills */
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .addon-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      padding: 9px 11px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .addon-pill.active {
+      border-color: var(--gold);
+      background: rgba(255, 183, 3, 0.14);
+      color: #ffe8a3;
+    }
+
+    .addon-price {
+      font-size: 0.76rem;
+      color: var(--gold);
+      direction: ltr;
+      font-weight: 800;
+    }
+
+    /* Notes & Add to Cart Row */
+    .meal-actions-box {
+      background: var(--surface-2);
+      border: 1px dashed rgba(255, 183, 3, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .qty-add-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .btn-add-cart {
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #140c07;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-add-cart:hover { transform: translateY(-1px); }
+
+    .added-toast {
+      font-size: 0.8rem;
+      color: #6ee7b7;
+      font-weight: 700;
+      display: none;
+    }
+
+    /* Form Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid .full-span { grid-column: 1 / -1; }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #100b09;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--gold); }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #100b09;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px;
+      padding: 5px 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover { background: var(--gold); color: #111; }
+
+    /* Summary & CTA */
+    .summary-box {
+      margin-top: 14px;
+      background: rgba(17, 12, 10, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .summary-total {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 8px;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .btn-whatsapp {
+      margin-top: 14px;
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1fb858, #25d366);
+      color: #06180c;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-whatsapp:hover { transform: translateY(-2px); }
+
+    .error-msg {
+      color: #ff7b7b;
+      font-size: 0.84rem;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Reviews & Footer */
+    .section-title {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 0.88rem;
+    }
+
+    .stars { color: var(--gold); margin-bottom: 6px; }
+    .reviewer { margin-top: 8px; font-weight: 700; color: var(--muted); font-size: 0.8rem; }
+
+    .footer {
+      padding: 24px 16px 38px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .losana-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(158, 91, 97, 0.16);
+      border: 1px solid rgba(158, 91, 97, 0.45);
+      padding: 9px 18px;
+      border-radius: 999px;
+      color: #f3d7da;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-decoration: none;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      padding: 22px;
+    }
+    .modal-card h3 { color: var(--gold); margin-bottom: 6px; }
+    .msg-preview {
+      background: #100b09;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      margin: 12px 0 16px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-secondary {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Losana Demo Banner -->
+  <div class="demo-bar">
+    <div class="demo-bar-inner">
+      <div class="demo-bar-text">
+        <span>✨</span>
+        <span>نموذج تفاعلي للتسويق لمنتجك تقدمه لك <strong>لوسانا للتصميم والإعلانات</strong>، اطلب نظاماً مثله لمتجرك</span>
+      </div>
+      <a class="demo-bar-btn" target="_blank"
+         href="https://wa.me/963981172009?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%B3%D8%A7%D9%86%D8%A7%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%B9%D8%A7%D9%84%D9%85%D8%A7%D8%B4%D9%8A%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%2B%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A8%D9%8A%D8%B9%20%D9%85%D9%85%D8%A7%D8%AB%D9%84%D8%A9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%D9%8A.">
+        <span>💬</span>
+        <span>تواصل عبر واتساب</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Urgency Strip -->
+  <div class="urgency-strip">
+    <span>🔥 عرض «عالماشي» الساخن: تحضير فوري + توصيل مجاني للطلبات فوق $10</span>
+    <span class="countdown-pill" id="countdown">02:45:00</span>
+  </div>
+
+  <div class="container">
+    <!-- Compact Hero Header -->
+    <header class="hero-head">
+      <div class="badge">🍔 مطعم عالماشي • وجبات سريعة ساخنة وطازجة</div>
+      <h1>طعم يفتح الشهية... ويوصلك ساخن عالماشي!</h1>
+      <p class="hero-desc">
+        اختر وجبتك المفضلة وشاهد صورتها ومكوناتها فوراً، أضف البطاطا والمشروب والصوصات، واجمع طلبك بضغطة زر.
+      </p>
+      <div class="trust-row">
+        <div class="trust-chip">🔥 تحضير طازج عند الطلب</div>
+        <div class="trust-chip">🛵 توصيل سريع خلال 30 دقيقة</div>
+        <div class="trust-chip">💵 الدفع عند الاستلام</div>
+      </div>
+    </header>
+
+    <!-- Auto-Playing Top Product Showcase Carousel -->
+    <section class="hero-carousel" id="heroCarousel" aria-label="معرض وجبات مطعم عالماشي">
+      <div class="carousel-slides" id="carouselSlides"></div>
+      <button type="button" class="carousel-nav prev" id="carouselPrev" aria-label="الوجبة السابقة">❮</button>
+      <button type="button" class="carousel-nav next" id="carouselNext" aria-label="الوجبة التالية">❯</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- Interactive Studio: Sticky Preview RIGHT NEXT TO Controls -->
+    <section class="studio-shell" id="studio">
+      <!-- Right/Top Column: Live Meal Visual Preview + Live Order Ticket -->
+      <div class="preview-column">
+        <div class="preview-frame">
+          <img id="mainMealImg" src="images/smash_burger.jpg" alt="معاينة الوجبة المختارة" />
+          <div class="preview-addons-overlay" id="previewAddonsOverlay"></div>
+          <div class="preview-caption">
+            <div>
+              <strong id="previewLabel">سماش برغر عالماشي</strong>
+              <span class="preview-ingredients" id="previewIngredients">شريحتا لحم بقري مشوي، جبنة شيدر ذائبة، بصل مكرمل، خس، صوص عالماشي الخاص.</span>
+            </div>
+            <span class="preview-price-pill" id="previewPriceBadge">$4.50</span>
+          </div>
+        </div>
+
+        <!-- Live Order Ticket & Multi-Meal Cart -->
+        <div class="ticket-card">
+          <div class="ticket-header">
+            <div class="ticket-title">🧾 بطاقة طلبك الحيّة — مطعم عالماشي</div>
+            <span class="cart-count-pill" id="cartCountPill">0 وجبات مضافة</span>
+          </div>
+
+          <div class="live-current-box">
+            <div class="row-top">
+              <span id="liveCurrName">قيد التخصيص: سماش برغر عالماشي × 1</span>
+              <span id="liveCurrPrice" style="color: var(--gold); direction: ltr;">$4.50</span>
+            </div>
+            <div class="live-current-meta" id="liveCurrAddons">الإضافات: بدون إضافات</div>
+            <div class="live-current-meta" id="liveCurrNotes" style="display:none; color: #ffd180;"></div>
+          </div>
+
+          <div class="cart-list" id="cartList">
+            <div class="cart-empty">
+              يمكنك إرسال الوجبة الحالية مباشرة، أو الضغط على <strong>«أضف الوجبة للطلب»</strong> لإضافة أكثر من وجبة مختلفة.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left/Bottom Column: 6 Meals, Add-ons, Notes & Fast Delivery Form -->
+      <div class="controls-column">
+        <!-- Step 1: Choose Meal -->
+        <div class="step-label">
+          <span class="step-num">1</span>
+          <span>اختر وجبتك وشاهدها فوراً (6 وجبات)</span>
+        </div>
+
+        <div class="meals-grid" id="mealsGrid">
+          <!-- Populated dynamically by JS for clean single source of truth -->
+        </div>
+
+        <!-- Step 2: Optional Add-ons -->
+        <div class="step-label">
+          <span class="step-num">2</span>
+          <span>إضافات اختيارية مع الوجبة</span>
+        </div>
+
+        <div class="addons-grid" id="addonsGrid">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Step 3: Notes, Quantity & Add to Order -->
+        <div class="step-label">
+          <span class="step-num">3</span>
+          <span>ملاحظات المطبخ والكمية</span>
+        </div>
+
+        <div class="meal-actions-box">
+          <input type="text" id="mealNotesInput" placeholder="ملاحظات خاصة للوجبة (مثال: بدون بصل، كاتشب زيادة، تحميص إضافي)" />
+          <div class="qty-add-row">
+            <div class="qty-control">
+              <button type="button" class="qty-btn" id="qtyMinus">-</button>
+              <span id="qtyValue" style="font-weight: 800;">1</span>
+              <button type="button" class="qty-btn" id="qtyPlus">+</button>
+            </div>
+            <button type="button" class="btn-add-cart" id="addToCartBtn">
+              <span>➕</span>
+              <span id="addToCartBtnText">أضف الوجبة للطلب ($4.50)</span>
+            </button>
+          </div>
+          <div class="added-toast" id="addedToast">✓ تمت إضافة الوجبة إلى قائمة طلبك! يمكنك إضافة وجبة أخرى أو إكمال التوصيل.</div>
+        </div>
+
+        <!-- Step 4: Delivery Info -->
+        <div class="step-label">
+          <span class="step-num">4</span>
+          <span>بيانات التوصيل السريع</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="custName">الاسم الكامل *</label>
+            <input type="text" id="custName" placeholder="مثال: سامر الأحمد" />
+          </div>
+          <div class="input-group">
+            <label for="custPhone">رقم الجوال (واتساب) *</label>
+            <input type="tel" id="custPhone" placeholder="مثال: 09xxxxxxxx" />
+          </div>
+          <div class="input-group full-span">
+            <label for="custAddress">العنوان / الحي بالتفصيل *</label>
+            <input type="text" id="custAddress" placeholder="مثال: الشارع الرئيسي، بناء الأمل، الطابق الثاني" />
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>الطلب:</span>
+            <strong id="sumDetails">سماش برغر عالماشي × 1</strong>
+          </div>
+          <div class="summary-row">
+            <span>التوصيل:</span>
+            <strong id="sumDelivery" style="color: #ffd180;">$1.00 (مجاني فوق $10)</strong>
+          </div>
+          <div class="summary-total">
+            <span>الإجمالي النهائي:</span>
+            <span id="sumTotal" style="direction: ltr;">$5.50</span>
+          </div>
+        </div>
+
+        <div class="error-msg" id="formError">يرجى تعبئة الاسم ورقم الجوال والعنوان لإتمام الطلب.</div>
+
+        <button type="button" class="btn-whatsapp" id="submitOrder">
+          <span>💬</span>
+          <span>تأكيد وإرسال الطلب عبر واتساب الآن</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section>
+      <h2 class="section-title">آراء زبائن مطعم «عالماشي»</h2>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"السماش برغر وصل ساخن والخبز طري جداً، وفكرة اختيار الإضافات والملاحظات مباشرة قبل الطلب مريحة للغاية."</p>
+          <div class="reviewer">— كريم ن.</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"بوكس عالماشي المكس يكفي ويزيد، الكرسبي مقرمش والبطاطا واصلة سخنة كأنها توّها طالعة من المطبخ."</p>
+          <div class="reviewer">— لينا م.</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"الشاورما العربي الدبل مع الثومية والمخلل طعمها رائع والتوصيل التزم بالوقت تماماً."</p>
+          <div class="reviewer">— حسام ع.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <a class="losana-badge" target="_blank"
+         href="https://wa.me/963981172009?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%B3%D8%A7%D9%86%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%8A%D8%B9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%D9%8A.">
+        <span>✨ صُمم ونُفذ بواسطة لوسانا للتصميم والإعلانات — تواصل لطلب نظام مماثل لمتجرك</span>
+      </a>
+    </footer>
+  </div>
+
+  <!-- WhatsApp Order Modal -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-card">
+      <h3>✅ طلبك من «عالماشي» جاهز للإرسال!</h3>
+      <p style="color: var(--muted); font-size: 0.88rem;">
+        هذه الرسالة ستُرسل مباشرة إلى الرقم <strong>963981172009+</strong>:
+      </p>
+      <div class="msg-preview" id="waMsgPreview"></div>
+      <div class="modal-actions">
+        <a id="waDirectLink" href="#" target="_blank" class="btn-whatsapp" style="margin-top: 0; flex: 2; text-decoration: none;">
+          فتح واتساب وإرسال الطلب
+        </a>
+        <button type="button" class="btn-secondary" id="copyMsgBtn">نسخ النص</button>
+        <button type="button" class="btn-secondary" id="closeModal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MERCHANT_WHATSAPP = '963981172009';
+    const FREE_DELIVERY_THRESHOLD = 10;
+    const DELIVERY_FEE = 1.00;
+
+    const MEALS = [
+      {
+        id: 'smash_burger',
+        name: 'سماش برغر عالماشي',
+        price: 4.50,
+        badge: 'الأكثر طلباً ⭐',
+        img: 'images/smash_burger.jpg',
+        ingredients: 'شريحتا لحم بقري مشوي، جبنة شيدر ذائبة، بصل مكرمل، خس، صوص عالماشي الخاص.'
+      },
+      {
+        id: 'crispy_zinger',
+        name: 'كرسبي زنجر سوبريم',
+        price: 4.00,
+        badge: 'مقرمش 🔥',
+        img: 'images/crispy_zinger.jpg',
+        ingredients: 'صدر دجاج مقرمش متبل، خس طازج، مخلل خيار، جبنة شيدر، صوص رانش وثومية.'
+      },
+      {
+        id: 'shawarma_arabi',
+        name: 'شاورما عربي دبل',
+        price: 3.50,
+        badge: '',
+        img: 'images/shawarma_arabi.jpg',
+        ingredients: 'شرائح دجاج مشوية، كريم ثوم، مخلل مشكل، لمسة دبس رمان في خبز صاج محمص.'
+      },
+      {
+        id: 'chicken_fajita',
+        name: 'فاهيتا دجاج بالموزاريلا',
+        price: 4.25,
+        badge: '',
+        img: 'images/chicken_fajita.jpg',
+        ingredients: 'شرائح دجاج مشوية مع فليفلة ملونة وبصل، جبنة موزاريلا ذائبة، صوص مكسيكي.'
+      },
+      {
+        id: 'francisco_cheese',
+        name: 'فرانسيسكو بالجبن',
+        price: 4.00,
+        badge: '',
+        img: 'images/francisco_cheese.jpg',
+        ingredients: 'صدر دجاج مشوي، ذرة حلوة، فطر طازج، جبنة موزاريلا، مايونيز وثوم في صمون.'
+      },
+      {
+        id: 'almashi_mix_box',
+        name: 'بوكس عالماشي المكس',
+        price: 7.50,
+        badge: 'توفيري 🎁',
+        img: 'images/almashi_mix_box.jpg',
+        ingredients: 'تشيز برغر + 3 قطع كرسبي مقرمشة + بطاطا مقلية + صوص شيدر وكريم ثوم.'
+      }
+    ];
+
+    const ADDONS = [
+      { id: 'fries', label: '🍟 بطاطا مقرمشة', price: 1.25 },
+      { id: 'cola', label: '🥤 كولا باردة', price: 0.75 },
+      { id: 'pickles', label: '🥒 مخللات مشكلة', price: 0.50 },
+      { id: 'cheddar', label: '🧀 صوص شيدر ساخن', price: 0.50 },
+      { id: 'garlic', label: '🧄 كريم ثوم إضافي', price: 0.50 },
+      { id: 'jalapeno', label: '🌶️ هلابينو حار', price: 0.50 }
+    ];
+
+    // Countdown
+    let remainingSeconds = 2 * 3600 + 45 * 60;
+    const countdownEl = document.getElementById('countdown');
+    setInterval(() => {
+      if (remainingSeconds <= 0) remainingSeconds = 3 * 3600;
+      remainingSeconds--;
+      const h = String(Math.floor(remainingSeconds / 3600)).padStart(2, '0');
+      const m = String(Math.floor((remainingSeconds % 3600) / 60)).padStart(2, '0');
+      const s = String(remainingSeconds % 60).padStart(2, '0');
+      countdownEl.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    const state = {
+      selectedMealId: 'smash_burger',
+      selectedAddonIds: new Set(),
+      notes: '',
+      qty: 1,
+      cart: [] // { meal, addons: [...], notes, qty, unitTotal }
+    };
+
+    const fmt = (num) => `$${Number(num).toFixed(2)}`;
+
+    const mealsGridEl = document.getElementById('mealsGrid');
+    const addonsGridEl = document.getElementById('addonsGrid');
+    const mainMealImg = document.getElementById('mainMealImg');
+    const previewAddonsOverlay = document.getElementById('previewAddonsOverlay');
+    const previewLabel = document.getElementById('previewLabel');
+    const previewIngredients = document.getElementById('previewIngredients');
+    const previewPriceBadge = document.getElementById('previewPriceBadge');
+    const liveCurrName = document.getElementById('liveCurrName');
+    const liveCurrPrice = document.getElementById('liveCurrPrice');
+    const liveCurrAddons = document.getElementById('liveCurrAddons');
+    const liveCurrNotes = document.getElementById('liveCurrNotes');
+    const cartCountPill = document.getElementById('cartCountPill');
+    const cartListEl = document.getElementById('cartList');
+    const mealNotesInput = document.getElementById('mealNotesInput');
+    const qtyValueEl = document.getElementById('qtyValue');
+    const addToCartBtnText = document.getElementById('addToCartBtnText');
+    const addedToast = document.getElementById('addedToast');
+    const sumDetailsEl = document.getElementById('sumDetails');
+    const sumDeliveryEl = document.getElementById('sumDelivery');
+    const sumTotalEl = document.getElementById('sumTotal');
+
+    function getActiveMeal() {
+      return MEALS.find(m => m.id === state.selectedMealId) || MEALS[0];
+    }
+
+    function getActiveAddons() {
+      return ADDONS.filter(a => state.selectedAddonIds.has(a.id));
+    }
+
+    function getCurrentUnitTotal() {
+      const meal = getActiveMeal();
+      const addonsSum = getActiveAddons().reduce((acc, a) => acc + a.price, 0);
+      return meal.price + addonsSum;
+    }
+
+    function renderMeals() {
+      mealsGridEl.innerHTML = MEALS.map(m => `
+        <div class="meal-card ${m.id === state.selectedMealId ? 'active' : ''}" data-meal-id="${m.id}">
+          ${m.badge ? `<span class="meal-badge">${m.badge}</span>` : ''}
+          <img class="meal-thumb" src="${m.img}" alt="${m.name}" />
+          <div>
+            <div class="meal-head">
+              <span class="meal-title">${m.name}</span>
+              <span class="meal-price">${fmt(m.price)}</span>
+            </div>
+            <p class="meal-items">${m.ingredients}</p>
+          </div>
+        </div>
+      `).join('');
+
+      mealsGridEl.querySelectorAll('.meal-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.selectedMealId = card.dataset.mealId;
+          renderMeals();
+          updateVisuals(true);
+        });
+      });
+    }
+
+    function renderAddons() {
+      addonsGridEl.innerHTML = ADDONS.map(a => `
+        <div class="addon-pill ${state.selectedAddonIds.has(a.id) ? 'active' : ''}" data-addon-id="${a.id}">
+          <span>${a.label}</span>
+          <span class="addon-price">+${fmt(a.price)}</span>
+        </div>
+      `).join('');
+
+      addonsGridEl.querySelectorAll('.addon-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const id = pill.dataset.addonId;
+          if (state.selectedAddonIds.has(id)) {
+            state.selectedAddonIds.delete(id);
+          } else {
+            state.selectedAddonIds.add(id);
+          }
+          renderAddons();
+          updateVisuals(false);
+        });
+      });
+    }
+
+    function renderCart() {
+      const totalCartMeals = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      cartCountPill.textContent = totalCartMeals === 1 ? 'وجبة واحدة مضافة' : `${totalCartMeals} وجبات مضافة`;
+
+      if (state.cart.length === 0) {
+        cartListEl.innerHTML = `
+          <div class="cart-empty">
+            يمكنك إرسال الوجبة الحالية مباشرة، أو الضغط على <strong>«أضف الوجبة للطلب»</strong> لإضافة أكثر من وجبة مختلفة.
+          </div>
+        `;
+        return;
+      }
+
+      cartListEl.innerHTML = state.cart.map((item, idx) => {
+        const addonText = item.addons.length ? item.addons.map(a => a.label).join('، ') : 'بدون إضافات';
+        const noteText = item.notes ? ` • 📝 ${item.notes}` : '';
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.meal.name} × ${item.qty} <span style="color:var(--gold); direction:ltr;">(${fmt(item.unitTotal * item.qty)})</span></div>
+              <div class="cart-item-sub">${addonText}${noteText}</div>
+            </div>
+            <div class="cart-item-actions">
+              <button type="button" class="mini-btn" data-cart-act="dec" data-idx="${idx}">-</button>
+              <button type="button" class="mini-btn" data-cart-act="inc" data-idx="${idx}">+</button>
+              <button type="button" class="mini-btn del" data-cart-act="del" data-idx="${idx}" title="حذف">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      cartListEl.querySelectorAll('.mini-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const act = btn.dataset.cartAct;
+          if (act === 'inc' && state.cart[idx].qty < 20) state.cart[idx].qty++;
+          if (act === 'dec') {
+            if (state.cart[idx].qty > 1) state.cart[idx].qty--;
+            else state.cart.splice(idx, 1);
+          }
+          if (act === 'del') state.cart.splice(idx, 1);
+          renderCart();
+          updateSummary();
+        });
+      });
+    }
+
+    function updateSummary() {
+      let subtotal = 0;
+      let summaryLabel = '';
+
+      if (state.cart.length > 0) {
+        subtotal = state.cart.reduce((acc, item) => acc + item.unitTotal * item.qty, 0);
+        const totalQty = state.cart.reduce((acc, item) => acc + item.qty, 0);
+        const itemsText = state.cart.length === 1 ? 'صنف واحد' : state.cart.length === 2 ? 'صنفان' : `${state.cart.length} أصناف`;
+        const mealsText = totalQty === 1 ? 'وجبة واحدة' : totalQty === 2 ? 'وجبتان' : `${totalQty} وجبات`;
+        summaryLabel = `${itemsText} (${mealsText} في الطلب)`;
+      } else {
+        const meal = getActiveMeal();
+        subtotal = getCurrentUnitTotal() * state.qty;
+        summaryLabel = `${meal.name} × ${state.qty}`;
+      }
+
+      const isFreeDelivery = subtotal >= FREE_DELIVERY_THRESHOLD;
+      const delivery = isFreeDelivery ? 0 : DELIVERY_FEE;
+      const grandTotal = subtotal + delivery;
+
+      sumDetailsEl.textContent = summaryLabel;
+      if (isFreeDelivery) {
+        sumDeliveryEl.textContent = 'مجاني 🎉 (تجاوزت $10)';
+        sumDeliveryEl.style.color = '#6ee7b7';
+      } else {
+        sumDeliveryEl.textContent = `${fmt(DELIVERY_FEE)} (مجاني فوق $10)`;
+        sumDeliveryEl.style.color = '#ffd180';
+      }
+      sumTotalEl.textContent = fmt(grandTotal);
+    }
+
+    function updateVisuals(animateImage = false) {
+      const meal = getActiveMeal();
+      const addons = getActiveAddons();
+      const unitTotal = getCurrentUnitTotal();
+      const currentLineTotal = unitTotal * state.qty;
+
+      if (animateImage) {
+        mainMealImg.classList.add('switching');
+        setTimeout(() => {
+          mainMealImg.src = meal.img;
+          mainMealImg.classList.remove('switching');
+        }, 120);
+      } else {
+        mainMealImg.src = meal.img;
+      }
+
+      previewLabel.textContent = meal.name;
+      previewIngredients.textContent = meal.ingredients;
+      previewPriceBadge.textContent = fmt(unitTotal);
+
+      previewAddonsOverlay.innerHTML = addons.map(a => `<span class="addon-badge">+ ${a.label}</span>`).join('');
+
+      liveCurrName.textContent = `قيد التخصيص: ${meal.name} × ${state.qty}`;
+      liveCurrPrice.textContent = fmt(currentLineTotal);
+      liveCurrAddons.textContent = addons.length
+        ? `الإضافات: ${addons.map(a => a.label).join(' • ')}`
+        : 'الإضافات: بدون إضافات';
+
+      if (state.notes.trim()) {
+        liveCurrNotes.style.display = 'block';
+        liveCurrNotes.textContent = `ملاحظات: ${state.notes.trim()}`;
+      } else {
+        liveCurrNotes.style.display = 'none';
+      }
+
+      addToCartBtnText.textContent = `أضف الوجبة للطلب (${fmt(currentLineTotal)})`;
+      updateSummary();
+    }
+
+    // Quantity controls
+    document.getElementById('qtyMinus').addEventListener('click', () => {
+      if (state.qty > 1) {
+        state.qty--;
+        qtyValueEl.textContent = state.qty;
+        updateVisuals(false);
+      }
+    });
+
+    document.getElementById('qtyPlus').addEventListener('click', () => {
+      if (state.qty < 20) {
+        state.qty++;
+        qtyValueEl.textContent = state.qty;
+        updateVisuals(false);
+      }
+    });
+
+    mealNotesInput.addEventListener('input', () => {
+      state.notes = mealNotesInput.value;
+      updateVisuals(false);
+    });
+
+    // Add current meal to multi-meal order cart
+    document.getElementById('addToCartBtn').addEventListener('click', () => {
+      const meal = getActiveMeal();
+      const addons = getActiveAddons();
+      const unitTotal = getCurrentUnitTotal();
+
+      state.cart.push({
+        meal,
+        addons: [...addons],
+        notes: state.notes.trim(),
+        qty: state.qty,
+        unitTotal
+      });
+
+      // Reset customizations for next meal
+      state.selectedAddonIds.clear();
+      state.notes = '';
+      state.qty = 1;
+      mealNotesInput.value = '';
+      qtyValueEl.textContent = '1';
+
+      renderAddons();
+      renderCart();
+      updateVisuals(false);
+
+      addedToast.style.display = 'block';
+      setTimeout(() => { addedToast.style.display = 'none'; }, 2800);
+    });
+
+    // Submit Order
+    const modal = document.getElementById('orderModal');
+    const waMsgPreview = document.getElementById('waMsgPreview');
+    const waDirectLink = document.getElementById('waDirectLink');
+    const formError = document.getElementById('formError');
+
+    document.getElementById('submitOrder').addEventListener('click', () => {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+
+      if (!name || !phone || !address) {
+        formError.style.display = 'block';
+        return;
+      }
+      formError.style.display = 'none';
+
+      // Use cart if items were added, otherwise use the active customized meal directly
+      const itemsToOrder = state.cart.length > 0
+        ? state.cart
+        : [{
+            meal: getActiveMeal(),
+            addons: getActiveAddons(),
+            notes: state.notes.trim(),
+            qty: state.qty,
+            unitTotal: getCurrentUnitTotal()
+          }];
+
+      const subtotal = itemsToOrder.reduce((acc, item) => acc + item.unitTotal * item.qty, 0);
+      const delivery = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+      const grandTotal = subtotal + delivery;
+
+      const itemsLines = itemsToOrder.map((item, idx) => {
+        const addonText = item.addons.length ? item.addons.map(a => a.label).join('، ') : 'بدون إضافات';
+        const noteLine = item.notes ? `\n   📝 ملاحظات: ${item.notes}` : '';
+        return `${idx + 1}. *${item.meal.name}* × ${item.qty} — ${fmt(item.unitTotal * item.qty)}\n   ➕ الإضافات: ${addonText}${noteLine}`;
+      }).join('\n');
+
+      const message = [
+        `🍔 *طلب جديد — مطعم عالماشي*`,
+        `━━━━━━━━━━━━━━`,
+        itemsLines,
+        `━━━━━━━━━━━━━━`,
+        `🛵 *التوصيل:* ${delivery === 0 ? 'مجاني (فوق $10)' : fmt(delivery)}`,
+        `💰 *الإجمالي النهائي:* ${fmt(grandTotal)}`,
+        `━━━━━━━━━━━━━━`,
+        `👤 *الاسم:* ${name}`,
+        `📱 *الجوال:* ${phone}`,
+        `📍 *العنوان:* ${address}`
+      ].join('\n');
+
+      waMsgPreview.textContent = message;
+      waDirectLink.href = `https://wa.me/${MERCHANT_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      modal.classList.add('open');
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+
+    document.getElementById('copyMsgBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(waMsgPreview.textContent);
+        const btn = document.getElementById('copyMsgBtn');
+        btn.textContent = 'تم النسخ ✓';
+        setTimeout(() => { btn.textContent = 'نسخ النص'; }, 1500);
+      } catch (e) {}
+    });
+
+    // Hero Auto-Playing Carousel
+    const carouselEl = document.getElementById('heroCarousel');
+    const carouselSlidesEl = document.getElementById('carouselSlides');
+    const carouselDotsEl = document.getElementById('carouselDots');
+    let carouselIdx = 0;
+    let carouselTimer = null;
+
+    function buildCarousel() {
+      carouselSlidesEl.innerHTML = MEALS.map((m, idx) => `
+        <div class="carousel-slide ${idx === 0 ? 'active' : ''}" data-slide-idx="${idx}">
+          <img src="${m.img}" alt="${m.name}" />
+          <div class="carousel-overlay">
+            <div class="carousel-content">
+              <div>
+                <span class="carousel-tag">${m.badge || '🍔 منيو عالماشي الطازج'}</span>
+                <div class="carousel-title">${m.name}</div>
+                <div class="carousel-sub">${m.ingredients}</div>
+              </div>
+              <div class="carousel-cta-wrap">
+                <span class="carousel-price">${fmt(m.price)}</span>
+                <button type="button" class="carousel-select-btn" data-pick-meal="${m.id}">اطلب هذه الوجبة ⬇</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      carouselDotsEl.innerHTML = MEALS.map((m, idx) => `
+        <button type="button" class="carousel-dot ${idx === 0 ? 'active' : ''}" data-dot-idx="${idx}" aria-label="عرض ${m.name}"></button>
+      `).join('');
+
+      carouselDotsEl.querySelectorAll('.carousel-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          goToSlide(Number(dot.dataset.dotIdx));
+          restartCarousel();
+        });
+      });
+
+      carouselSlidesEl.querySelectorAll('.carousel-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedMealId = btn.dataset.pickMeal;
+          renderMeals();
+          updateVisuals(true);
+          document.getElementById('studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    function goToSlide(idx) {
+      carouselIdx = (idx + MEALS.length) % MEALS.length;
+      carouselSlidesEl.querySelectorAll('.carousel-slide').forEach((s, i) => {
+        s.classList.toggle('active', i === carouselIdx);
+      });
+      carouselDotsEl.querySelectorAll('.carousel-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === carouselIdx);
+      });
+    }
+
+    function startCarousel() {
+      stopCarousel();
+      carouselTimer = setInterval(() => goToSlide(carouselIdx + 1), 3500);
+    }
+
+    function stopCarousel() {
+      if (carouselTimer) {
+        clearInterval(carouselTimer);
+        carouselTimer = null;
+      }
+    }
+
+    function restartCarousel() {
+      startCarousel();
+    }
+
+    document.getElementById('carouselPrev').addEventListener('click', () => {
+      goToSlide(carouselIdx - 1);
+      restartCarousel();
+    });
+
+    document.getElementById('carouselNext').addEventListener('click', () => {
+      goToSlide(carouselIdx + 1);
+      restartCarousel();
+    });
+
+    carouselEl.addEventListener('mouseenter', stopCarousel);
+    carouselEl.addEventListener('mouseleave', startCarousel);
+
+    // Init
+    buildCarousel();
+    startCarousel();
+    renderMeals();
+    renderAddons();
+    renderCart();
+    updateVisuals(false);
+  </script>
+</body>
+</html>
