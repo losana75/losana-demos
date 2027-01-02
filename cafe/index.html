@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كافتيريا مزاج | Mazaj Café — قائمة الطلب التفاعلية</title>
+  <link rel="icon" type="image/svg+xml" href="images/mazaj-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0907;
+      --surface: #18100c;
+      --surface-2: #241711;
+      --caramel: #c87d3b;
+      --caramel-light: #e09f5a;
+      --gold: #d4af37;
+      --gold-light: #f3d578;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --text: #faf3eb;
+      --muted: #bfa99b;
+      --success: #25d366;
+      --danger: #e05252;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top center, #281710 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Losana Demo Top Bar */
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      background: linear-gradient(90deg, #241316, #3d1d22, #241316);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 10px 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .demo-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-bar-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fdecef;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .demo-bar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #1fb858, #25d366);
+      color: #06180c;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .demo-bar-btn:hover { transform: translateY(-1px); }
+
+    /* Cafe Header */
+    .hero-head {
+      text-align: center;
+      padding: 24px 0 14px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      text-align: right;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(200, 125, 59, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold-light);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fff8ef 20%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .trust-chip {
+      background: var(--surface);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    /* Cafe Interior & View Hero Showcase */
+    .hero-carousel {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      margin: 14px 0 24px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: var(--surface);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      height: 260px;
+    }
+
+    @media (min-width: 720px) {
+      .hero-carousel { height: 370px; }
+    }
+
+    .carousel-slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      pointer-events: none;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1);
+      transition: transform 5s ease-out;
+    }
+
+    .carousel-slide.active img { transform: scale(1.05); }
+
+    .carousel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14, 9, 7, 0.1) 0%, rgba(14, 9, 7, 0.45) 55%, rgba(14, 9, 7, 0.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 20px 38px;
+    }
+
+    @media (min-width: 720px) {
+      .carousel-overlay { padding: 26px 32px 42px; }
+    }
+
+    .carousel-content {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .carousel-tag {
+      display: inline-block;
+      background: rgba(200, 125, 59, 0.92);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .carousel-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(1.2rem, 2.8vw, 1.85rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .carousel-sub {
+      color: #e6d8cc;
+      font-size: 0.88rem;
+      max-width: 560px;
+      margin-top: 3px;
+    }
+
+    .carousel-cta-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #160d08;
+      border: none;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .carousel-cta-btn:hover { transform: translateY(-2px); }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(14, 9, 7, 0.65);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 4;
+    }
+
+    .carousel-arrow.prev { right: 12px; }
+    .carousel-arrow.next { left: 12px; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+      z-index: 4;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      background: var(--gold-light);
+    }
+
+    /* Mobile Category Drawer Trigger */
+    .mobile-cat-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .mobile-cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--caramel), var(--gold));
+      color: #160d08;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    @media (min-width: 980px) {
+      .mobile-cat-bar { display: none; }
+    }
+
+    /* Main Workspace: Sidebar + Preview + Controls */
+    .studio-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 980px) {
+      .studio-layout {
+        grid-template-columns: 260px 1fr 1.05fr;
+      }
+    }
+
+    /* Accordion Sidebar */
+    .category-sidebar {
+      display: none;
+      background: linear-gradient(160deg, var(--surface) 0%, #120b08 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: 20px;
+      padding: 14px;
+      position: sticky;
+      top: 72px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (min-width: 980px) {
+      .category-sidebar { display: block; }
+    }
+
+    .sidebar-head {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--gold-light);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .acc-item {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      background: var(--surface-2);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .acc-item.open {
+      border-color: rgba(212, 175, 55, 0.48);
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .acc-item.open .acc-trigger {
+      color: var(--gold-light);
+      background: rgba(200, 125, 59, 0.12);
+    }
+
+    .acc-chevron {
+      font-size: 0.78rem;
+      transition: transform 0.2s ease;
+    }
+
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .acc-body {
+      display: none;
+      padding: 6px 8px 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .acc-item.open .acc-body {
+      display: flex;
+    }
+
+    .acc-sub-btn {
+      width: 100%;
+      background: rgba(14, 9, 7, 0.55);
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 7px 9px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.15s ease;
+    }
+
+    .acc-sub-btn:hover {
+      color: var(--text);
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+
+    .acc-sub-btn.active {
+      background: rgba(200, 125, 59, 0.22);
+      border-color: var(--caramel);
+      color: #fff;
+    }
+
+    /* Sticky Preview Column */
+    .preview-column {
+      background: linear-gradient(160deg, var(--surface) 0%, #120b08 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 980px) {
+      .preview-column {
+        position: sticky;
+        top: 72px;
+      }
+    }
+
+    .preview-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0a0605;
+      aspect-ratio: 4 / 3;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+    }
+
+    .preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    .preview-frame img.switching {
+      opacity: 0.45;
+      transform: scale(0.985);
+    }
+
+    .preview-addons-overlay {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      left: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .addon-badge {
+      background: rgba(14, 9, 7, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .preview-caption {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      left: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(14, 9, 7, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold-dim);
+      padding: 10px 13px;
+      border-radius: 12px;
+    }
+
+    .preview-caption strong {
+      color: var(--gold-light);
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .preview-ingredients {
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.35;
+      display: block;
+    }
+
+    .preview-price-pill {
+      background: linear-gradient(135deg, var(--caramel), var(--gold-light));
+      color: #160d08;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    /* Live Order Ticket */
+    .ticket-card {
+      margin-top: 14px;
+      background: linear-gradient(145deg, #160e0b, #211510);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ticket-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+
+    .cart-count-pill {
+      background: rgba(200, 125, 59, 0.2);
+      border: 1px solid var(--caramel);
+      color: #ffdcb8;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .live-current-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .live-current-box .row-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3px;
+      gap: 8px;
+    }
+
+    .live-current-meta {
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 8px 6px;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+    }
+
+    .cart-item {
+      background: #110a08;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.81rem;
+    }
+
+    .cart-item-title { font-weight: 800; color: #fff; }
+    .cart-item-sub { font-size: 0.73rem; color: var(--muted); line-height: 1.35; }
+    .cart-item-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .mini-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-btn:hover { background: var(--caramel); color: #111; }
+    .mini-btn.del:hover { background: var(--danger); color: #fff; }
+
+    /* Controls Column */
+    .controls-column {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--gold-light);
+      margin: 18px 0 10px;
+    }
+
+    .step-label:first-child { margin-top: 0; }
+
+    .step-num {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--caramel), var(--gold-light));
+      color: #160d08;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Quick Category Tabs above items */
+    .cat-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .cat-pill {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cat-pill.active {
+      background: linear-gradient(135deg, var(--caramel), var(--gold));
+      color: #160d08;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    /* Items Grid */
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 540px) {
+      .items-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .item-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 66px 1fr;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface-2);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .item-card:hover { border-color: rgba(212, 175, 55, 0.4); }
+
+    .item-card.active {
+      border-color: var(--caramel);
+      background: rgba(200, 125, 59, 0.14);
+      box-shadow: 0 6px 18px rgba(200, 125, 59, 0.16);
+    }
+
+    .item-thumb {
+      width: 66px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #120b08;
+    }
+
+    .item-badge {
+      position: absolute;
+      top: -9px;
+      left: 10px;
+      background: var(--gold-light);
+      color: #160d08;
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .item-title { font-weight: 800; font-size: 0.86rem; color: #fff; }
+    .item-price { font-weight: 800; color: var(--gold-light); font-size: 0.82rem; white-space: nowrap; }
+    .item-desc { font-size: 0.73rem; color: var(--muted); line-height: 1.35; }
+
+    /* Size Selector */
+    .size-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .size-btn {
+      background: var(--surface-2);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.18s ease;
+    }
+
+    .size-btn.active {
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+    }
+
+    /* Add-ons */
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .addon-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .addon-pill.active {
+      border-color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.15);
+      color: #ffedc2;
+    }
+
+    .addon-price {
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Notes & Add to Cart */
+    .actions-box {
+      background: var(--surface-2);
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .qty-add-row {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #120b08;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 11px;
+      padding: 4px 10px;
+    }
+
+    .qty-btn {
+      background: transparent;
+      border: none;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .btn-add-cart {
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--caramel), var(--gold-light));
+      color: #160d08;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-add-cart:hover { transform: translateY(-1px); }
+
+    .added-toast {
+      font-size: 0.8rem;
+      color: #6ee7b7;
+      font-weight: 700;
+      display: none;
+    }
+
+    /* Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid .full-span { grid-column: 1 / -1; }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #120b08;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--gold-light); }
+
+    .summary-box {
+      margin-top: 14px;
+      background: #120b08;
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 13px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .summary-total {
+      border-top: 1px dashed rgba(212, 175, 55, 0.3);
+      padding-top: 8px;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 10px;
+      color: #fca5a5;
+      background: rgba(224, 82, 82, 0.14);
+      border: 1px solid rgba(224, 82, 82, 0.4);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      margin-top: 12px;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #1fb858, #25d366);
+      color: #06180c;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.28);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-whatsapp:hover { transform: translateY(-2px); }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px 0 34px;
+    }
+
+    .losana-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
+      padding: 10px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    /* Modals (Order Preview + Mobile Category Drawer) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 5, 4, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border: 1px solid var(--gold-dim);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-card h3 {
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .msg-preview {
+      background: #0e0907;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      white-space: pre-wrap;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #f5ebe0;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Losana Top Demo Bar -->
+  <div class="demo-bar">
+    <div class="demo-bar-inner">
+      <div class="demo-bar-text">
+        <span>✨</span>
+        <span>نموذج تفاعلي للتسويق لمنتجك تقدمه لك لوسانا للتصميم والإعلانات، اطلب نظاماً مثله لمتجرك</span>
+      </div>
+      <a class="demo-bar-btn" target="_blank"
+         href="https://wa.me/963981172009?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%B3%D8%A7%D9%86%D8%A7%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D9%83%D8%A7%D9%81%D8%AA%D9%8A%D8%B1%D9%8A%D8%A7%20%D9%85%D8%B2%D8%A7%D8%AC%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%AB%D9%84%D9%87%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%D9%8A.">
+        <span>💬</span>
+        <span>تواصل واتساب مع لوسانا</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Hero Header with Modern Cafe Logo -->
+    <header class="hero-head">
+      <div class="brand-lockup">
+        <img class="brand-logo" src="images/mazaj-logo.svg" alt="شعار كافتيريا مزاج" />
+        <div class="brand-titles">
+          <div class="badge">☕ قهوة مختصة • جلسات بإطلالة ساحرة</div>
+          <h1>كافتيريا مزاج | Mazaj Café</h1>
+        </div>
+      </div>
+      <p class="hero-desc">
+        استمتع بأجواء مزاج الدافئة، قهوة محمصة طازجة يومياً، مشروبات باردة وعصائر طبيعية، معجنات وكيكات محضرة بشغف — اختر وخصّص طلبك بالمعاينة الفورية وأرسله عبر واتساب.
+      </p>
+      <div class="trust-row">
+        <span class="trust-chip">☕ بن مختص 100%</span>
+        <span class="trust-chip">🌿 إطلالة وجلسات هادئة</span>
+        <span class="trust-chip">🧁 حلويات ومعجنات طازجة</span>
+        <span class="trust-chip">🛵 توصيل سريع أو حجز طاولة</span>
+      </div>
+    </header>
+
+    <!-- Cafe Interior & Terrace View Showcase -->
+    <section class="hero-carousel" id="heroCarousel" aria-label="جولة داخل كافتيريا مزاج">
+      <div class="carousel-slides" id="carouselSlides">
+        <div class="carousel-slide active">
+          <img src="images/cafe_hero_interior.jpg" alt="التصميم الداخلي الفاخر لكافتيريا مزاج" />
+          <div class="carousel-overlay">
+            <div class="carousel-content">
+              <div>
+                <span class="carousel-tag">✨ التصميم الداخلي والأجواء</span>
+                <div class="carousel-title">تصميم دافئ يجمع بين الخشب الفاخر وإطلالة المدينة</div>
+                <div class="carousel-sub">ركن الإسبريسو المختص، إضاءة دافئة، وجلسات جلدية مريحة للعمل أو اللقاءات الهادئة.</div>
+              </div>
+              <button type="button" class="carousel-cta-btn" id="scrollToMenuBtn">تصفح القائمة واطلب الآن ⬇</button>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <img src="images/cafe_hero_terrace.jpg" alt="تراس وإطلالة كافتيريا مزاج" />
+          <div class="carousel-overlay">
+            <div class="carousel-content">
+              <div>
+                <span class="carousel-tag">🌅 التراس والإطلالة الساحرة</span>
+                <div class="carousel-title">قهوتك الصباحية أو المسائية على تراس مزاج</div>
+                <div class="carousel-sub">إطلالة بانورامية مفتوحة مع كابتشينو طازج وكرواسون فرنسي مقرمش.</div>
+              </div>
+              <button type="button" class="carousel-cta-btn" id="scrollToMenuBtn2">ابدأ تخصيص طلبك ⬇</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="carousel-arrow prev" id="carouselPrev" aria-label="السابق">‹</button>
+      <button type="button" class="carousel-arrow next" id="carouselNext" aria-label="التالي">›</button>
+      <div class="carousel-dots" id="carouselDots">
+        <button type="button" class="carousel-dot active" data-dot="0" aria-label="الصالة الداخلية"></button>
+        <button type="button" class="carousel-dot" data-dot="1" aria-label="التراس الخارجي"></button>
+      </div>
+    </section>
+
+    <!-- Mobile Category Drawer Trigger -->
+    <div class="mobile-cat-bar">
+      <div>
+        <div style="font-size:0.78rem; color:var(--muted);">القسم المحدد حالياً:</div>
+        <strong id="mobileActiveCatName" style="color:var(--gold-light); font-size:0.95rem;">☕ مشروبات ساخنة</strong>
+      </div>
+      <button type="button" class="mobile-cat-btn" id="openMobileDrawer">
+        <span>☰</span>
+        <span>أقسام القائمة (6)</span>
+      </button>
+    </div>
+
+    <!-- Main Interactive Workspace -->
+    <section class="studio-layout" id="studio">
+      <!-- Desktop Accordion Sidebar -->
+      <aside class="category-sidebar" aria-label="أقسام كافتيريا مزاج">
+        <div class="sidebar-head">
+          <span>📋 أقسام القائمة</span>
+          <span style="font-size:0.75rem; color:var(--muted);">6 أقسام</span>
+        </div>
+        <div class="accordion-list" id="desktopAccordion"></div>
+      </aside>
+
+      <!-- Live Preview + Order Ticket -->
+      <div class="preview-column">
+        <div class="preview-frame">
+          <img id="mainItemImg" src="images/hot_espresso.jpg" alt="معاينة الصنف" />
+          <div class="preview-addons-overlay" id="previewAddonsOverlay"></div>
+          <div class="preview-caption">
+            <div>
+              <strong id="previewLabel">إسبريسو دبل</strong>
+              <span class="preview-ingredients" id="previewIngredients">...</span>
+            </div>
+            <span class="preview-price-pill" id="previewPriceBadge">18,000 ل.س</span>
+          </div>
+        </div>
+
+        <div class="ticket-card">
+          <div class="ticket-header">
+            <div class="ticket-title">🧾 بطاقة طلبك الحيّة — مزاج</div>
+            <span class="cart-count-pill" id="cartCountPill">0 أصناف مضافة</span>
+          </div>
+
+          <div class="live-current-box">
+            <div class="row-top">
+              <span id="liveCurrName">قيد التخصيص: إسبريسو دبل × 1</span>
+              <span id="liveCurrPrice" style="color: var(--gold-light);">18,000 ل.س</span>
+            </div>
+            <div class="live-current-meta" id="liveCurrSize">الحجم: وسط</div>
+            <div class="live-current-meta" id="liveCurrAddons">الإضافات: بدون إضافات</div>
+            <div class="live-current-meta" id="liveCurrNotes" style="display:none; color:#ffd180;"></div>
+          </div>
+
+          <div class="cart-list" id="cartList">
+            <div class="cart-empty">
+              يمكنك إرسال الصنف الحالي مباشرة، أو الضغط على <strong>«أضف الصنف للطلب»</strong> لجمع أكثر من صنف قبل الإرسال.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Column -->
+      <div class="controls-column">
+        <!-- Step 1 -->
+        <div class="step-label">
+          <span class="step-num">1</span>
+          <span>اختر القسم والصنف للمعاينة الفورية</span>
+        </div>
+
+        <div class="cat-pills-row" id="catPillsRow"></div>
+        <div class="items-grid" id="itemsGrid"></div>
+
+        <!-- Step 2: Size -->
+        <div class="step-label">
+          <span class="step-num">2</span>
+          <span>اختر الحجم</span>
+        </div>
+
+        <div class="size-row" id="sizeRow">
+          <button type="button" class="size-btn active" data-size="medium">
+            <span>وسط (قياسي)</span>
+            <span style="color:var(--muted); font-size:0.78rem;">السعر الأساسي</span>
+          </button>
+          <button type="button" class="size-btn" data-size="large">
+            <span>كبير</span>
+            <span style="color:var(--gold-light); font-size:0.78rem;">+5,000 ل.س</span>
+          </button>
+        </div>
+
+        <!-- Step 3: Add-ons -->
+        <div class="step-label">
+          <span class="step-num">3</span>
+          <span>إضافات وتخصيصات اختيارية</span>
+        </div>
+
+        <div class="addons-grid" id="addonsGrid"></div>
+
+        <!-- Step 4: Notes & Quantity -->
+        <div class="step-label">
+          <span class="step-num">4</span>
+          <span>ملاحظات خاصة والكمية</span>
+        </div>
+
+        <div class="actions-box">
+          <input type="text" id="itemNotesInput" placeholder="ملاحظات خاصة (مثال: بدون سكر، ثلج قليل، حرارة إضافية)" />
+          <div class="qty-add-row">
+            <div class="qty-control">
+              <button type="button" class="qty-btn" id="qtyMinus">-</button>
+              <span id="qtyValue" style="font-weight: 800;">1</span>
+              <button type="button" class="qty-btn" id="qtyPlus">+</button>
+            </div>
+            <button type="button" class="btn-add-cart" id="addToCartBtn">
+              <span>➕</span>
+              <span id="addToCartBtnText">أضف الصنف للطلب</span>
+            </button>
+          </div>
+          <div class="added-toast" id="addedToast">✓ تمت إضافة الصنف إلى بطاقة طلبك! يمكنك اختيار صنف آخر أو إكمال الإرسال.</div>
+        </div>
+
+        <!-- Step 5: Customer Info -->
+        <div class="step-label">
+          <span class="step-num">5</span>
+          <span>بيانات التوصيل أو الطاولة</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="custName">الاسم الكامل *</label>
+            <input type="text" id="custName" placeholder="مثال: طارق الحسن" />
+          </div>
+          <div class="input-group">
+            <label for="custPhone">رقم الجوال (واتساب) *</label>
+            <input type="tel" id="custPhone" placeholder="مثال: 09xxxxxxxx" />
+          </div>
+          <div class="input-group full-span">
+            <label for="custAddress">العنوان بالتفصيل (أو رقم الطاولة داخل الكافتيريا) *</label>
+            <input type="text" id="custAddress" placeholder="مثال: الشارع الرئيسي، بناء النور — أو طاولة رقم 4" />
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>الطلب:</span>
+            <strong id="sumDetails">إسبريسو دبل × 1</strong>
+          </div>
+          <div class="summary-row">
+            <span>التوصيل:</span>
+            <strong id="sumDelivery" style="color:#ffd180;">10,000 ل.س (مجاني فوق 100,000 ل.س)</strong>
+          </div>
+          <div class="summary-total">
+            <span>الإجمالي النهائي:</span>
+            <span id="sumTotal">28,000 ل.س</span>
+          </div>
+        </div>
+
+        <div class="error-msg" id="formError">يرجى تعبئة الاسم ورقم الجوال والعنوان (أو رقم الطاولة) لإتمام الطلب.</div>
+
+        <button type="button" class="btn-whatsapp" id="submitOrder">
+          <span>💬</span>
+          <span>تأكيد وإرسال الطلب عبر واتساب الآن</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <a class="losana-badge" target="_blank"
+         href="https://wa.me/963981172009?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%84%D9%88%D8%B3%D8%A7%D9%86%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%D8%A9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%D9%8A.">
+        <span>✨ صُمم ونُفذ بواسطة لوسانا للتصميم والإعلانات — اطلب نظاماً مشابهاً لمتجرك</span>
+      </a>
+    </footer>
+  </div>
+
+  <!-- Mobile Category Accordion Drawer Modal -->
+  <div class="modal-backdrop" id="mobileDrawerModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">📋 أقسام كافتيريا مزاج</h3>
+        <button type="button" class="btn-secondary" style="flex:0; padding:6px 12px;" id="closeMobileDrawer">✕ إغلاق</button>
+      </div>
+      <div class="accordion-list" id="mobileAccordion"></div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Order Modal -->
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal-card">
+      <h3>✅ طلبك من «كافتيريا مزاج» جاهز للإرسال!</h3>
+      <p style="color: var(--muted); font-size: 0.86rem;">
+        ستُرسل تفاصيل الطلب مباشرة إلى واتساب الكافتيريا <strong>963981172009+</strong>:
+      </p>
+      <div class="msg-preview" id="waMsgPreview"></div>
+      <div class="modal-actions">
+        <a id="waDirectLink" href="#" target="_blank" class="btn-whatsapp" style="margin-top:0; flex:2; text-decoration:none;">
+          فتح واتساب وإرسال الطلب
+        </a>
+        <button type="button" class="btn-secondary" id="copyMsgBtn">نسخ النص</button>
+        <button type="button" class="btn-secondary" id="closeModal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MERCHANT_WHATSAPP = '963981172009';
+    const LARGE_SIZE_EXTRA = 5000;
+    const DELIVERY_FEE = 10000;
+    const FREE_DELIVERY_THRESHOLD = 100000;
+
+    const CATEGORIES = [
+      { id: 'hot', title: '☕ مشروبات ساخنة' },
+      { id: 'cold', title: '🧊 مشروبات باردة' },
+      { id: 'juices', title: '🥤 عصائر' },
+      { id: 'pastries', title: '🥐 معجنات' },
+      { id: 'cakes', title: '🍰 كيكات' },
+      { id: 'snacks', title: '🍪 سناك' }
+    ];
+
+    const MENU_ITEMS = [
+      // مشروبات ساخنة (4)
+      { id: 'hot_espresso', cat: 'hot', name: 'إسبريسو دبل', price: 18000, badge: 'كلاسيك ☕', img: 'images/hot_espresso.jpg', desc: 'جرعة إسبريسو مزدوجة من بن أرابيكا محمص بعناية.' },
+      { id: 'hot_cappuccino', cat: 'hot', name: 'كابتشينو أروما', price: 25000, badge: 'الأكثر طلباً ⭐', img: 'images/hot_cappuccino.jpg', desc: 'إسبريسو غني مع حليب مبخر ورغوة مخملية برشة كاكاو.' },
+      { id: 'hot_caramel_latte', cat: 'hot', name: 'لاتيه كراميل مملح', price: 30000, badge: 'مميز ✨', img: 'images/hot_caramel_latte.jpg', desc: 'طبقات إسبريسو وحليب كريمي مع صوص الكراميل المملح.' },
+      { id: 'hot_chocolate', cat: 'hot', name: 'هوت شوكليت بلجيكي', price: 28000, badge: '', img: 'images/hot_chocolate.jpg', desc: 'شوكولاتة بلجيكية داكنة مذابة مع كريمة مخفوقة.' },
+
+      // مشروبات باردة (4)
+      { id: 'cold_spanish_latte', cat: 'cold', name: 'آيس سبانيش لاتيه', price: 32000, badge: 'الأكثر مبيعاً 🔥', img: 'images/cold_spanish_latte.jpg', desc: 'إسبريسو مثلج مع حليب مكثف محلى ومكعبات ثلج.' },
+      { id: 'cold_americano', cat: 'cold', name: 'آيس أمريكانو', price: 22000, badge: '', img: 'images/cold_americano.jpg', desc: 'شوت إسبريسو مزدوج فوق ماء بارد وثلج نقي.' },
+      { id: 'cold_frappuccino', cat: 'cold', name: 'فرابتشينو موكا كراميل', price: 35000, badge: 'غني بالكريمة 🍦', img: 'images/cold_frappuccino.jpg', desc: 'مزيج قهوة مثلج مخفوق مع شوكولاتة وكراميل وكريمة.' },
+      { id: 'cold_mojito', cat: 'cold', name: 'موهيتو باشن فروت ونعناع', price: 28000, badge: 'منعش 🌿', img: 'images/cold_mojito.jpg', desc: 'صودا باردة مع باشن فروت طازج، ليمون وأوراق نعناع.' },
+
+      // عصائر (4)
+      { id: 'juice_mango', cat: 'juices', name: 'عصير مانجو طازج', price: 26000, badge: 'طبيعي 100% 🥭', img: 'images/juice_mango.jpg', desc: 'مانجو طبيعية سميكة معصورة طازجة بدون إضافات.' },
+      { id: 'juice_orange', cat: 'juices', name: 'عصير برتقال طبيعي', price: 22000, badge: '', img: 'images/juice_orange.jpg', desc: 'برتقال طازج معصور عند الطلب مع مكعبات ثلج.' },
+      { id: 'juice_berry_smoothie', cat: 'juices', name: 'سموذي فراولة وتوت', price: 30000, badge: 'صيفي 🍓', img: 'images/juice_berry_smoothie.svg', desc: 'مزيج فراولة وتوت بري مثلج بقوام ناعم ومنعش.' },
+      { id: 'juice_mint_lemonade', cat: 'juices', name: 'ليموناضة بالنعناع المثلج', price: 20000, badge: '', img: 'images/juice_mint_lemonade.jpg', desc: 'ليمون طازج مخفوق مع أوراق النعناع الأخضر والثلج.' },
+
+      // معجنات (4)
+      { id: 'pastry_butter_croissant', cat: 'pastries', name: 'كرواسون زبدة فرنسي', price: 24000, badge: 'مخبوز طازج 🥐', img: 'images/pastry_butter_croissant.svg', desc: 'رقائق مقرمشة بالزبدة الفرنسية الفاخرة، يذوب في الفم.' },
+      { id: 'pastry_nutella_croissant', cat: 'pastries', name: 'كرواسون شوكولاتة نوتيلا', price: 29000, badge: '', img: 'images/pastry_nutella_croissant.svg', desc: 'كرواسون دافئ محشو بشوكولاتة البندق الغنية.' },
+      { id: 'pastry_club_sandwich', cat: 'pastries', name: 'سندويش كلوب دجاج مشوي', price: 45000, badge: 'مشبع ⭐', img: 'images/pastry_club_sandwich.svg', desc: 'صدر دجاج مشوي، جبنة، خس وطماطم في خبز توست محمص.' },
+      { id: 'pastry_halloumi_zaatar', cat: 'pastries', name: 'فطيرة حلوم وزعتر', price: 32000, badge: '', img: 'images/pastry_halloumi_zaatar.svg', desc: 'جبنة حلوم مشوية مع زعتر بري وزيت زيتون بكر.' },
+
+      // كيكات (4)
+      { id: 'cake_san_sebastian', cat: 'cakes', name: 'تشيز كيك سان سيباستيان', price: 42000, badge: 'الأكثر طلباً 🍰', img: 'images/cake_san_sebastian.svg', desc: 'تشيز كيك إسباني كريمي محمر على الوجه مع صوص شوكولاتة.' },
+      { id: 'cake_molten', cat: 'cakes', name: 'مولتن كيك شوكولاتة', price: 40000, badge: 'ساخن 🍮', img: 'images/cake_molten.svg', desc: 'كيكة شوكولاتة دافئة بقلب سائل غني من الشوكولاتة البلجيكية.' },
+      { id: 'cake_tiramisu', cat: 'cakes', name: 'تيراميسو إيطالي كلاسيك', price: 38000, badge: '', img: 'images/cake_tiramisu.svg', desc: 'طبقات بسكويت مغمس بالإسبريسو مع كريمة الماسكاربوني.' },
+      { id: 'cake_honey', cat: 'cakes', name: 'كيكة عسل روسية', price: 36000, badge: '', img: 'images/cake_honey.svg', desc: 'طبقات رقيقة من بسكويت العسل وكريمة الحليب المخفوقة.' },
+
+      // سناك (4)
+      { id: 'snack_mini_pancake', cat: 'snacks', name: 'ميني بان كيك كراميل ونوتيلا', price: 34000, badge: 'للمشاركة 🥞', img: 'images/snack_mini_pancake.svg', desc: '12 قطعة ميني بان كيك طرية مغطاة بالشوكولاتة والكراميل.' },
+      { id: 'snack_cookies', cat: 'snacks', name: 'كوكيز شوكولاتة طرية', price: 22000, badge: '', img: 'images/snack_cookies.svg', desc: 'كوكيز محشوة بقطع الشوكولاتة الداكنة والحليب.' },
+      { id: 'snack_waffle', cat: 'snacks', name: 'وافل بلجيكي بالفواكه', price: 38000, badge: 'مقرمش 🧇', img: 'images/snack_waffle.svg', desc: 'وافل ذهبي مقرمش مع فراولة وموز وصوص شوكولاتة.' },
+      { id: 'snack_nuts', cat: 'snacks', name: 'مكسرات محمصة ومملحة فاخرة', price: 25000, badge: '', img: 'images/snack_nuts.svg', desc: 'تشكيلة لوز وكاجو وفستق محمص طازج مع القهوة.' }
+    ];
+
+    const ADDONS = [
+      { id: 'extra_shot', label: '☕ شوت إسبريسو إضافي', price: 6000 },
+      { id: 'caramel_sauce', label: '🍯 صوص كراميل / شوكولاتة', price: 4000 },
+      { id: 'whipped_cream', label: '🍦 كريمة مخفوقة', price: 5000 },
+      { id: 'oat_milk', label: '🥛 حليب لوز / شوفان', price: 6000 },
+      { id: 'no_sugar', label: '🚫 بدون سكر', price: 0 },
+      { id: 'less_ice', label: '🧊 ثلج قليل', price: 0 }
+    ];
+
+    const state = {
+      activeCatId: 'hot',
+      openAccordionCatId: 'hot',
+      selectedItemId: 'hot_espresso',
+      size: 'medium', // 'medium' | 'large'
+      selectedAddonIds: new Set(),
+      notes: '',
+      qty: 1,
+      cart: []
+    };
+
+    const fmt = (n) => `${Number(n).toLocaleString('en-US')} ل.س`;
+
+    const desktopAccordionEl = document.getElementById('desktopAccordion');
+    const mobileAccordionEl = document.getElementById('mobileAccordion');
+    const mobileActiveCatNameEl = document.getElementById('mobileActiveCatName');
+    const catPillsRowEl = document.getElementById('catPillsRow');
+    const itemsGridEl = document.getElementById('itemsGrid');
+    const addonsGridEl = document.getElementById('addonsGrid');
+    const mainItemImg = document.getElementById('mainItemImg');
+    const previewAddonsOverlay = document.getElementById('previewAddonsOverlay');
+    const previewLabel = document.getElementById('previewLabel');
+    const previewIngredients = document.getElementById('previewIngredients');
+    const previewPriceBadge = document.getElementById('previewPriceBadge');
+    const liveCurrName = document.getElementById('liveCurrName');
+    const liveCurrPrice = document.getElementById('liveCurrPrice');
+    const liveCurrSize = document.getElementById('liveCurrSize');
+    const liveCurrAddons = document.getElementById('liveCurrAddons');
+    const liveCurrNotes = document.getElementById('liveCurrNotes');
+    const cartCountPill = document.getElementById('cartCountPill');
+    const cartListEl = document.getElementById('cartList');
+    const itemNotesInput = document.getElementById('itemNotesInput');
+    const qtyValueEl = document.getElementById('qtyValue');
+    const addToCartBtnText = document.getElementById('addToCartBtnText');
+    const addedToast = document.getElementById('addedToast');
+    const sumDetailsEl = document.getElementById('sumDetails');
+    const sumDeliveryEl = document.getElementById('sumDelivery');
+    const sumTotalEl = document.getElementById('sumTotal');
+
+    function getActiveItem() {
+      return MENU_ITEMS.find(i => i.id === state.selectedItemId) || MENU_ITEMS[0];
+    }
+
+    function getActiveAddons() {
+      return ADDONS.filter(a => state.selectedAddonIds.has(a.id));
+    }
+
+    function getCurrentUnitTotal() {
+      const item = getActiveItem();
+      const sizeExtra = state.size === 'large' ? LARGE_SIZE_EXTRA : 0;
+      const addonsSum = getActiveAddons().reduce((acc, a) => acc + a.price, 0);
+      return item.price + sizeExtra + addonsSum;
+    }
+
+    function buildAccordionMarkup() {
+      return CATEGORIES.map(cat => {
+        const isOpen = cat.id === state.openAccordionCatId;
+        const catItems = MENU_ITEMS.filter(i => i.cat === cat.id);
+        return `
+          <div class="acc-item ${isOpen ? 'open' : ''}" data-acc-cat="${cat.id}">
+            <button type="button" class="acc-trigger" data-acc-toggle="${cat.id}">
+              <span>${cat.title}</span>
+              <span class="acc-chevron">▾</span>
+            </button>
+            <div class="acc-body">
+              ${catItems.map(item => `
+                <button type="button" class="acc-sub-btn ${item.id === state.selectedItemId ? 'active' : ''}" data-acc-pick="${item.id}" data-cat="${cat.id}">
+                  <span>${item.name}</span>
+                  <span style="color:var(--gold-light); font-size:0.74rem;">${Number(item.price).toLocaleString('en-US')}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function bindAccordionEvents(container, closeDrawerOnPick = false) {
+      container.querySelectorAll('[data-acc-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const catId = btn.dataset.accToggle;
+          state.openAccordionCatId = state.openAccordionCatId === catId ? '' : catId;
+          state.activeCatId = catId;
+          const firstInCat = MENU_ITEMS.find(i => i.cat === catId);
+          if (firstInCat && getActiveItem().cat !== catId) {
+            state.selectedItemId = firstInCat.id;
+            updateVisuals(true);
+          }
+          renderAllCategoryViews();
+        });
+      });
+
+      container.querySelectorAll('[data-acc-pick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedItemId = btn.dataset.accPick;
+          state.activeCatId = btn.dataset.cat;
+          state.openAccordionCatId = btn.dataset.cat;
+          renderAllCategoryViews();
+          updateVisuals(true);
+          if (closeDrawerOnPick) {
+            document.getElementById('mobileDrawerModal').classList.remove('open');
+          }
+        });
+      });
+    }
+
+    function renderAllCategoryViews() {
+      const activeCat = CATEGORIES.find(c => c.id === state.activeCatId) || CATEGORIES[0];
+      mobileActiveCatNameEl.textContent = activeCat.title;
+
+      desktopAccordionEl.innerHTML = buildAccordionMarkup();
+      mobileAccordionEl.innerHTML = buildAccordionMarkup();
+      bindAccordionEvents(desktopAccordionEl, false);
+      bindAccordionEvents(mobileAccordionEl, true);
+
+      catPillsRowEl.innerHTML = CATEGORIES.map(cat => `
+        <button type="button" class="cat-pill ${cat.id === state.activeCatId ? 'active' : ''}" data-cat-pill="${cat.id}">
+          ${cat.title}
+        </button>
+      `).join('');
+
+      catPillsRowEl.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const catId = pill.dataset.catPill;
+          state.activeCatId = catId;
+          state.openAccordionCatId = catId;
+          const firstInCat = MENU_ITEMS.find(i => i.cat === catId);
+          if (firstInCat && getActiveItem().cat !== catId) {
+            state.selectedItemId = firstInCat.id;
+            updateVisuals(true);
+          }
+          renderAllCategoryViews();
+        });
+      });
+
+      const visibleItems = MENU_ITEMS.filter(i => i.cat === state.activeCatId);
+      itemsGridEl.innerHTML = visibleItems.map(item => `
+        <div class="item-card ${item.id === state.selectedItemId ? 'active' : ''}" data-item-id="${item.id}">
+          ${item.badge ? `<span class="item-badge">${item.badge}</span>` : ''}
+          <img class="item-thumb" src="${item.img}" alt="${item.name}" />
+          <div>
+            <div class="item-head">
+              <span class="item-title">${item.name}</span>
+              <span class="item-price">${fmt(item.price)}</span>
+            </div>
+            <p class="item-desc">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      itemsGridEl.querySelectorAll('.item-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.selectedItemId = card.dataset.itemId;
+          renderAllCategoryViews();
+          updateVisuals(true);
+        });
+      });
+    }
+
+    function renderAddons() {
+      addonsGridEl.innerHTML = ADDONS.map(a => `
+        <div class="addon-pill ${state.selectedAddonIds.has(a.id) ? 'active' : ''}" data-addon-id="${a.id}">
+          <span>${a.label}</span>
+          <span class="addon-price">${a.price > 0 ? `+${Number(a.price).toLocaleString('en-US')}` : 'مجاناً'}</span>
+        </div>
+      `).join('');
+
+      addonsGridEl.querySelectorAll('.addon-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const id = pill.dataset.addonId;
+          if (state.selectedAddonIds.has(id)) state.selectedAddonIds.delete(id);
+          else state.selectedAddonIds.add(id);
+          renderAddons();
+          updateVisuals(false);
+        });
+      });
+    }
+
+    function renderCart() {
+      const totalQty = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      cartCountPill.textContent = totalQty === 1 ? 'صنف واحد مضاف' : `${totalQty} أصناف مضافة`;
+
+      if (state.cart.length === 0) {
+        cartListEl.innerHTML = `
+          <div class="cart-empty">
+            يمكنك إرسال الصنف الحالي مباشرة، أو الضغط على <strong>«أضف الصنف للطلب»</strong> لجمع أكثر من صنف قبل الإرسال.
+          </div>
+        `;
+        return;
+      }
+
+      cartListEl.innerHTML = state.cart.map((entry, idx) => {
+        const sizeLabel = entry.size === 'large' ? 'حجم كبير' : 'حجم وسط';
+        const addonText = entry.addons.length ? entry.addons.map(a => a.label).join('، ') : 'بدون إضافات';
+        const noteText = entry.notes ? ` • 📝 ${entry.notes}` : '';
+        return `
+          <div class="cart-item">
+            <div style="flex:1; min-width:0;">
+              <div class="cart-item-title">${entry.item.name} × ${entry.qty} <span style="color:var(--gold-light);">(${fmt(entry.unitTotal * entry.qty)})</span></div>
+              <div class="cart-item-sub">${sizeLabel} • ${addonText}${noteText}</div>
+            </div>
+            <div class="cart-item-actions">
+              <button type="button" class="mini-btn" data-cart-act="dec" data-idx="${idx}">-</button>
+              <button type="button" class="mini-btn" data-cart-act="inc" data-idx="${idx}">+</button>
+              <button type="button" class="mini-btn del" data-cart-act="del" data-idx="${idx}" title="حذف">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      cartListEl.querySelectorAll('.mini-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          const act = btn.dataset.cartAct;
+          if (act === 'inc' && state.cart[idx].qty < 20) state.cart[idx].qty++;
+          if (act === 'dec') {
+            if (state.cart[idx].qty > 1) state.cart[idx].qty--;
+            else state.cart.splice(idx, 1);
+          }
+          if (act === 'del') state.cart.splice(idx, 1);
+          renderCart();
+          updateSummary();
+        });
+      });
+    }
+
+    function updateSummary() {
+      let subtotal = 0;
+      let label = '';
+
+      if (state.cart.length > 0) {
+        subtotal = state.cart.reduce((acc, e) => acc + e.unitTotal * e.qty, 0);
+        const totalQty = state.cart.reduce((acc, e) => acc + e.qty, 0);
+        label = `${state.cart.length} أصناف (${totalQty} قطع/مشروبات في الطلب)`;
+      } else {
+        const item = getActiveItem();
+        subtotal = getCurrentUnitTotal() * state.qty;
+        label = `${item.name} × ${state.qty}`;
+      }
+
+      const isFree = subtotal >= FREE_DELIVERY_THRESHOLD;
+      const delivery = isFree ? 0 : DELIVERY_FEE;
+      const grandTotal = subtotal + delivery;
+
+      sumDetailsEl.textContent = label;
+      if (isFree) {
+        sumDeliveryEl.textContent = 'مجاني 🎉 (تجاوزت 100,000 ل.س)';
+        sumDeliveryEl.style.color = '#6ee7b7';
+      } else {
+        sumDeliveryEl.textContent = `${fmt(DELIVERY_FEE)} (مجاني فوق 100,000 ل.س)`;
+        sumDeliveryEl.style.color = '#ffd180';
+      }
+      sumTotalEl.textContent = fmt(grandTotal);
+    }
+
+    function updateVisuals(animateImg = false) {
+      const item = getActiveItem();
+      const addons = getActiveAddons();
+      const unitTotal = getCurrentUnitTotal();
+      const lineTotal = unitTotal * state.qty;
+      const sizeLabel = state.size === 'large' ? 'كبير (+5,000 ل.س)' : 'وسط (قياسي)';
+
+      if (animateImg) {
+        mainItemImg.classList.add('switching');
+        setTimeout(() => {
+          mainItemImg.src = item.img;
+          mainItemImg.classList.remove('switching');
+        }, 120);
+      } else {
+        mainItemImg.src = item.img;
+      }
+
+      previewLabel.textContent = item.name;
+      previewIngredients.textContent = item.desc;
+      previewPriceBadge.textContent = fmt(unitTotal);
+
+      const badges = [];
+      if (state.size === 'large') badges.push('<span class="addon-badge">📏 حجم كبير</span>');
+      addons.forEach(a => badges.push(`<span class="addon-badge">${a.label}</span>`));
+      previewAddonsOverlay.innerHTML = badges.join('');
+
+      liveCurrName.textContent = `قيد التخصيص: ${item.name} × ${state.qty}`;
+      liveCurrPrice.textContent = fmt(lineTotal);
+      liveCurrSize.textContent = `الحجم: ${sizeLabel}`;
+      liveCurrAddons.textContent = addons.length
+        ? `الإضافات: ${addons.map(a => a.label).join(' • ')}`
+        : 'الإضافات: بدون إضافات';
+
+      if (state.notes.trim()) {
+        liveCurrNotes.style.display = 'block';
+        liveCurrNotes.textContent = `ملاحظات: ${state.notes.trim()}`;
+      } else {
+        liveCurrNotes.style.display = 'none';
+      }
+
+      addToCartBtnText.textContent = `أضف الصنف للطلب (${fmt(lineTotal)})`;
+      updateSummary();
+    }
+
+    // Size selection
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.size = btn.dataset.size;
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.toggle('active', b.dataset.size === state.size));
+        updateVisuals(false);
+      });
+    });
+
+    // Quantity
+    document.getElementById('qtyMinus').addEventListener('click', () => {
+      if (state.qty > 1) {
+        state.qty--;
+        qtyValueEl.textContent = state.qty;
+        updateVisuals(false);
+      }
+    });
+
+    document.getElementById('qtyPlus').addEventListener('click', () => {
+      if (state.qty < 20) {
+        state.qty++;
+        qtyValueEl.textContent = state.qty;
+        updateVisuals(false);
+      }
+    });
+
+    itemNotesInput.addEventListener('input', () => {
+      state.notes = itemNotesInput.value;
+      updateVisuals(false);
+    });
+
+    // Add to Cart
+    document.getElementById('addToCartBtn').addEventListener('click', () => {
+      state.cart.push({
+        item: getActiveItem(),
+        size: state.size,
+        addons: [...getActiveAddons()],
+        notes: state.notes.trim(),
+        qty: state.qty,
+        unitTotal: getCurrentUnitTotal()
+      });
+
+      state.selectedAddonIds.clear();
+      state.notes = '';
+      state.qty = 1;
+      state.size = 'medium';
+      itemNotesInput.value = '';
+      qtyValueEl.textContent = '1';
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.toggle('active', b.dataset.size === 'medium'));
+
+      renderAddons();
+      renderCart();
+      updateVisuals(false);
+
+      addedToast.style.display = 'block';
+      setTimeout(() => { addedToast.style.display = 'none'; }, 2800);
+    });
+
+    // Submit Order
+    const orderModal = document.getElementById('orderModal');
+    const waMsgPreview = document.getElementById('waMsgPreview');
+    const waDirectLink = document.getElementById('waDirectLink');
+    const formError = document.getElementById('formError');
+
+    document.getElementById('submitOrder').addEventListener('click', () => {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+
+      if (!name || !phone || !address) {
+        formError.style.display = 'block';
+        return;
+      }
+      formError.style.display = 'none';
+
+      const itemsToOrder = state.cart.length > 0
+        ? state.cart
+        : [{
+            item: getActiveItem(),
+            size: state.size,
+            addons: getActiveAddons(),
+            notes: state.notes.trim(),
+            qty: state.qty,
+            unitTotal: getCurrentUnitTotal()
+          }];
+
+      const subtotal = itemsToOrder.reduce((acc, e) => acc + e.unitTotal * e.qty, 0);
+      const delivery = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+      const grandTotal = subtotal + delivery;
+
+      const itemsLines = itemsToOrder.map((e, idx) => {
+        const sizeLabel = e.size === 'large' ? 'كبير' : 'وسط';
+        const addonText = e.addons.length ? e.addons.map(a => a.label).join('، ') : 'بدون إضافات';
+        const noteLine = e.notes ? `\n   📝 ملاحظات: ${e.notes}` : '';
+        return `${idx + 1}. *${e.item.name}* (${sizeLabel}) × ${e.qty} — ${fmt(e.unitTotal * e.qty)}\n   ➕ التخصيصات: ${addonText}${noteLine}`;
+      }).join('\n');
+
+      const message = [
+        `☕ *طلب جديد — كافتيريا مزاج | Mazaj Café*`,
+        `━━━━━━━━━━━━━━`,
+        itemsLines,
+        `━━━━━━━━━━━━━━`,
+        `🛵 *التوصيل:* ${delivery === 0 ? 'مجاني (فوق 100,000 ل.س)' : fmt(delivery)}`,
+        `💰 *الإجمالي النهائي:* ${fmt(grandTotal)}`,
+        `━━━━━━━━━━━━━━`,
+        `👤 *الاسم:* ${name}`,
+        `📱 *الجوال:* ${phone}`,
+        `📍 *العنوان / الطاولة:* ${address}`
+      ].join('\n');
+
+      waMsgPreview.textContent = message;
+      waDirectLink.href = `https://wa.me/${MERCHANT_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      orderModal.classList.add('open');
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => orderModal.classList.remove('open'));
+    document.getElementById('copyMsgBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(waMsgPreview.textContent);
+        const btn = document.getElementById('copyMsgBtn');
+        btn.textContent = 'تم النسخ ✓';
+        setTimeout(() => { btn.textContent = 'نسخ النص'; }, 1500);
+      } catch (e) {}
+    });
+
+    // Mobile drawer
+    const mobileDrawerModal = document.getElementById('mobileDrawerModal');
+    document.getElementById('openMobileDrawer').addEventListener('click', () => mobileDrawerModal.classList.add('open'));
+    document.getElementById('closeMobileDrawer').addEventListener('click', () => mobileDrawerModal.classList.remove('open'));
+    mobileDrawerModal.addEventListener('click', (e) => {
+      if (e.target === mobileDrawerModal) mobileDrawerModal.classList.remove('open');
+    });
+
+    // Hero Carousel (Interior & Terrace)
+    const slides = document.querySelectorAll('#carouselSlides .carousel-slide');
+    const dots = document.querySelectorAll('#carouselDots .carousel-dot');
+    let slideIdx = 0;
+    let slideTimer = null;
+
+    function goToSlide(idx) {
+      slideIdx = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === slideIdx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === slideIdx));
+    }
+
+    function startHeroTimer() {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => goToSlide(slideIdx + 1), 4500);
+    }
+
+    document.getElementById('carouselPrev').addEventListener('click', () => { goToSlide(slideIdx - 1); startHeroTimer(); });
+    document.getElementById('carouselNext').addEventListener('click', () => { goToSlide(slideIdx + 1); startHeroTimer(); });
+    dots.forEach(d => d.addEventListener('click', () => { goToSlide(Number(d.dataset.dot)); startHeroTimer(); }));
+
+    ['scrollToMenuBtn', 'scrollToMenuBtn2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => document.getElementById('studio').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    });
+
+    // Init
+    startHeroTimer();
+    renderAllCategoryViews();
+    renderAddons();
+    renderCart();
+    updateVisuals(false);
+  </script>
+</body>
+</html>
