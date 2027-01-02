@@ -4,29 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>لوسانا للتصميم والإعلان | معرض النماذج التفاعلية</title>
+  <link rel="icon" type="image/jpeg" href="images/losana-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fbf7f2;
-      --bg-glow: #fff2e6;
+      --bg: #fcf7f4;
       --surface: #ffffff;
-      --surface-soft: #fdf8f3;
-      --rose: #9e4f58;
-      --gold: #c6922c;
-      --gold-light: #e5b94c;
-      --text: #241619;
-      --muted: #665257;
-      --border: rgba(198, 146, 44, 0.32);
+      --rose: #965058;
+      --rose-deep: #7a3b42;
+      --rose-soft: rgba(150, 80, 88, 0.1);
+      --gold: #c99a3b;
+      --gold-light: #e8cb7e;
+      --text: #2b171a;
+      --muted: #695055;
+      --border: rgba(201, 154, 59, 0.36);
       --wa: #25d366;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Tajawal', sans-serif;
       background:
-        radial-gradient(circle at top center, #ffeeda 0%, rgba(255, 238, 218, 0) 52%),
-        radial-gradient(circle at bottom right, #f9e6ea 0%, rgba(249, 230, 234, 0) 48%),
+        radial-gradient(circle at top center, rgba(232, 203, 126, 0.24) 0%, rgba(232, 203, 126, 0) 50%),
+        radial-gradient(circle at 85% 20%, rgba(150, 80, 88, 0.13) 0%, rgba(150, 80, 88, 0) 45%),
+        radial-gradient(circle at 15% 85%, rgba(150, 80, 88, 0.10) 0%, rgba(150, 80, 88, 0) 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -36,33 +38,53 @@
       padding: 32px 16px;
     }
     .wrap {
-      max-width: 1060px;
+      max-width: 1080px;
       width: 100%;
       text-align: center;
     }
+
+    /* Elegant Logo Presentation */
+    .logo-emblem-wrap {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--rose));
+      box-shadow: 0 14px 36px rgba(150, 80, 88, 0.22);
+      margin-bottom: 14px;
+    }
+    .logo-emblem {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 3px solid #fffdf9;
+    }
+
     .brand-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 18px;
+      gap: 7px;
+      padding: 5px 16px;
       border-radius: 999px;
       background: #ffffff;
-      border: 1px solid rgba(198, 146, 44, 0.45);
+      border: 1px solid rgba(150, 80, 88, 0.28);
       color: var(--rose);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 800;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 20px rgba(158, 79, 88, 0.08);
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(150, 80, 88, 0.08);
     }
+
     h1 {
       font-family: 'Amiri', 'Cairo', serif;
       font-size: clamp(2rem, 4.2vw, 2.75rem);
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       line-height: 1.25;
     }
     h1 span {
-      background: linear-gradient(135deg, var(--rose), var(--gold));
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose), var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -70,8 +92,8 @@
       color: var(--muted);
       max-width: 780px;
       margin: 0 auto 18px;
-      font-size: 1.06rem;
-      line-height: 1.8;
+      font-size: 1.05rem;
+      line-height: 1.85;
       font-weight: 500;
     }
     .hero-highlights {
@@ -79,7 +101,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
     .highlight-chip {
       display: inline-flex;
@@ -87,45 +109,79 @@
       gap: 7px;
       background: #ffffff;
       border: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
       font-size: 0.92rem;
       font-weight: 800;
       color: var(--text);
-      box-shadow: 0 4px 14px rgba(36, 22, 25, 0.05);
+      box-shadow: 0 4px 14px rgba(43, 23, 26, 0.05);
     }
     .highlight-chip.cta-chip {
-      background: linear-gradient(135deg, #fff8eb, #fff2d6);
-      border-color: rgba(198, 146, 44, 0.55);
-      color: #7c520d;
+      background: linear-gradient(135deg, #fdf5e4, #f9ebd0);
+      border-color: rgba(201, 154, 59, 0.55);
+      color: var(--rose-deep);
     }
+
+    /* Cards with Translucent Preview Background */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
       gap: 20px;
       text-align: right;
     }
     .card {
+      position: relative;
+      overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 24px;
       text-align: right;
-      box-shadow: 0 14px 36px rgba(36, 22, 25, 0.07);
+      box-shadow: 0 14px 36px rgba(43, 23, 26, 0.07);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
     .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 44px rgba(158, 79, 88, 0.12);
+      transform: translateY(-4px);
+      box-shadow: 0 22px 46px rgba(150, 80, 88, 0.14);
+    }
+    .card-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.15;
+      filter: saturate(1.05) contrast(1.02);
+      transition: transform 0.45s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .card:hover .card-bg-img {
+      transform: scale(1.05);
+      opacity: 0.21;
+    }
+    .card-bg-wash {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 253, 250, 0.72) 0%, rgba(255, 253, 250, 0.88) 55%, rgba(255, 253, 250, 0.96) 100%);
+      pointer-events: none;
+    }
+    .card-content, .card .btn {
+      position: relative;
+      z-index: 2;
     }
     .card-tag {
-      font-size: 0.82rem;
+      display: inline-block;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--rose);
-      margin-bottom: 6px;
+      background: rgba(150, 80, 88, 0.08);
+      border: 1px solid rgba(150, 80, 88, 0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
     .card h2 {
       font-family: 'Cairo', sans-serif;
@@ -137,8 +193,9 @@
     .card p {
       color: var(--muted);
       font-size: 0.94rem;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       line-height: 1.75;
+      font-weight: 500;
     }
     .btn {
       display: inline-flex;
@@ -148,19 +205,23 @@
       width: 100%;
       padding: 13px 20px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #1c120d;
+      background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+      color: #fffdf9;
       font-weight: 800;
       text-decoration: none;
       font-size: 1rem;
-      box-shadow: 0 8px 20px rgba(198, 146, 44, 0.24);
-      transition: transform 0.18s ease;
+      border: 1px solid rgba(201, 154, 59, 0.45);
+      box-shadow: 0 8px 20px rgba(150, 80, 88, 0.22);
+      transition: transform 0.18s ease, filter 0.18s ease;
     }
-    .btn:hover { transform: translateY(-1px); }
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
 
     .wa-footer-card {
       margin-top: 26px;
-      background: linear-gradient(135deg, #ffffff 0%, #fff8f0 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #fcf4ef 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px 24px;
@@ -169,7 +230,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 14px;
-      box-shadow: 0 12px 30px rgba(36, 22, 25, 0.06);
+      box-shadow: 0 12px 30px rgba(43, 23, 26, 0.06);
       text-align: right;
     }
     .wa-footer-text strong {
@@ -202,7 +263,12 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="brand-pill">✨ Losana Digital Studio • لوسانا للتصميم والإعلان</div>
+    <div>
+      <div class="logo-emblem-wrap">
+        <img class="logo-emblem" src="images/losana-logo.jpg" alt="شعار لوسانا" />
+      </div>
+    </div>
+    <div class="brand-pill">✨ Losana Digital Studio</div>
     <h1><span>معرض النماذج التفاعلية</span></h1>
     <p class="hero-lead">
       لوسانا للتصميم والإعلان تقدم للسادة التجار وأصحاب المطاعم والفعاليات المختلفة نماذج تفاعلية مناسبة لتسهيل تعاملاتكم مع الزبائن والارتقاء لمستوى يواكب الحداثة والتطور.
@@ -215,7 +281,9 @@
 
     <div class="cards-grid">
       <div class="card">
-        <div>
+        <img class="card-bg-img" src="./luxury-mens-set/images/royal_black_gold.jpg" alt="معاينة الطقم الملكي الرجالي" />
+        <div class="card-bg-wash"></div>
+        <div class="card-content">
           <div class="card-tag">👑 نموذج #1 — باقة إعلان AI + صفحة بيع فورية</div>
           <h2>الطقم الملكي الرجالي الفاخر</h2>
           <p>
@@ -229,7 +297,9 @@
       </div>
 
       <div class="card">
-        <div>
+        <img class="card-bg-img" src="./menu/images/smash_burger.jpg" alt="معاينة مطعم عالماشي" />
+        <div class="card-bg-wash"></div>
+        <div class="card-content">
           <div class="card-tag">🍔 نموذج #2 — مطعم وجبات سريعة + طلب متعدد الأصناف</div>
           <h2>مطعم عالماشي للوجبات السريعة</h2>
           <p>
@@ -243,7 +313,9 @@
       </div>
 
       <div class="card">
-        <div>
+        <img class="card-bg-img" src="./cafe/images/cafe_hero_interior.jpg" alt="معاينة كافتيريا مزاج" />
+        <div class="card-bg-wash"></div>
+        <div class="card-content">
           <div class="card-tag">☕ نموذج #3 — كافتيريا مختصة + قائمة جانبية متعددة الأقسام</div>
           <h2>كافتيريا مزاج | Mazaj Café</h2>
           <p>
